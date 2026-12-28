@@ -32,47 +32,28 @@ main{max-width:1120px;margin:auto;padding:12px;display:grid;grid-template-column
   <div class="refscroll">
    <svg class="refsvg" viewBox="0 0 900 500" role="img" aria-label="M1-01标准电气原理图，黑色线条表示真实电气连接">
     <g class="wire">
-     <!-- Battery positive to fuse and protected input node -->
-     <path d="M70 105H145 M205 105H350H520"/>
-     <!-- MOSFET output to load connector -->
-     <path d="M610 105H790"/>
-     <!-- TVS shunt from fused input to ground -->
-     <path d="M350 105V180 M350 250V365H790"/>
-     <!-- MOSFET source-to-gate clamp and gate pull-down -->
-     <path d="M520 105V190H600 M600 190V230 M600 280V365"/>
-     <path d="M600 190H650V230"/>
-     <!-- Output capacitors -->
+     <path d="M70 105H145 M205 105H350 M350 105H520V145"/>
+     <path d="M520 255V310H790V105"/>
+     <path d="M350 105V180 M350 250V365"/>
+     <path d="M520 145H450V155 M450 195V200H470"/>
+     <path d="M470 200V230 M470 280V365"/>
      <path d="M700 105V205 M700 255V365 M750 105V205 M750 255V365"/>
-     <!-- Battery and output returns -->
-     <path d="M70 365H790"/>
-     <path d="M70 105V330 M70 365V390 M790 105V330 M790 365V390"/>
+     <path d="M70 105V330 M70 365H790 M790 105V330"/>
     </g>
     <g class="sym">
-     <!-- Battery connector -->
      <path d="M70 88V122 M58 96H82 M62 114H78"/>
-     <!-- Fuse -->
      <rect x="145" y="93" width="60" height="24"/><path d="M153 105H197"/>
-     <!-- Bidirectional TVS diode symbol -->
      <path d="M334 195H366 M350 180V195 M350 250V365 M338 210L350 195L362 210 M338 235L350 250L362 235"/>
-     <!-- P-channel MOSFET: gate left, source upper/right, drain lower/right -->
-     <path d="M520 105V145 M520 190V230 M520 145H565 M520 190H565 M565 145V190"/>
-     <path d="M565 167H600 M600 167V190"/>
-     <path d="M565 190H610"/>
-     <path d="M610 145V190 M600 145H610 M600 190H610"/>
-     <!-- Gate resistor -->
-     <path d="M600 230L590 238L610 248L590 258L610 268L600 280"/>
-     <!-- Zener clamp from source to gate (cathode at source) -->
-     <path d="M520 145H480V210 M480 250V280H600"/>
-     <path d="M466 210H494 M466 250H494 M466 210L474 202 M486 250L494 242"/>
-     <!-- Output capacitors -->
-     <path d="M690 205H710 M690 255H710 M700 205V215 M700 245V255"/>
-     <path d="M740 205H760 M740 255H760 M750 205V215 M750 245V255"/>
-     <!-- Ground symbols -->
-     <path d="M350 365V390 M335 390H365 M340 397H360 M346 404H354"/>
-     <path d="M600 365V390 M585 390H615 M590 397H610 M596 404H604"/>
-     <path d="M700 365V390 M685 390H715 M690 397H710 M696 404H704"/>
-     <path d="M750 365V390 M735 390H765 M740 397H760 M746 404H754"/>
-     <!-- Output connector -->
+     <!-- Q1 P-channel MOSFET symbol: gate left, source top, drain bottom -->
+     <path d="M520 145V165 M520 235V255 M520 165V235 M500 175V225 M470 200H500"/>
+     <path d="M520 145H535 M520 255H535"/>
+     <path d="M450 155V165 M440 165H460 M440 195H460 M450 195V200"/>
+     <path d="M470 230L460 238L480 248L460 258L480 268L470 280"/>
+     <path d="M690 205H710 M690 255H710 M740 205H760 M740 255H760"/>
+     <path d="M335 390H365 M340 397H360 M346 404H354"/>
+     <path d="M455 390H485 M460 397H480 M466 404H474"/>
+     <path d="M685 390H715 M690 397H710 M696 404H704"/>
+     <path d="M735 390H765 M740 397H760 M746 404H754"/>
      <path d="M790 88V122 M778 96H802 M782 114H798"/>
     </g>
     <g class="lab">
