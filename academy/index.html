@@ -11,12 +11,51 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 main{max-width:1120px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px}.panel{background:linear-gradient(155deg,#132b3d,#0d1d2b);border:1px solid #29485d;border-radius:14px;overflow:hidden;min-width:0}.head{padding:12px 14px;border-bottom:1px solid #29485d;display:flex;justify-content:space-between;align-items:center;font-weight:750}.muted{color:var(--muted);font-size:10px}.stage{padding:12px 14px;background:linear-gradient(100deg,#12364b,#102536);border-bottom:1px solid #29485d}.stage h1{font-size:17px;margin:0 0 4px}.stage p{font-size:11px;color:#bfd2dc;margin:0}.progress{height:6px;background:#263f50;border-radius:9px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#40bce8,#64e0b5);transition:width .25s}.work{padding:10px}.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.toolbar button{font-size:11px;padding:7px 9px}.canvas-scroll{overflow:auto;border:1px solid #315168;border-radius:10px;background-color:#0a1926;background-image:linear-gradient(#24425755 1px,transparent 1px),linear-gradient(90deg,#24425755 1px,transparent 1px);background-size:20px 20px;max-height:72svh;touch-action:pan-x pan-y}.schematic{display:block;width:100%;min-width:340px;height:auto;touch-action:pan-x pan-y}.part{cursor:grab}.part:active{cursor:grabbing}.partbox{fill:#142f43;stroke:#4c7188;stroke-width:1.4}.part.selected .partbox{stroke:#6ddcf7;stroke-width:2.5}.ref{fill:#e8f5fb;font-size:12px;font-weight:800}.value{fill:#a9c2d1;font-size:9px}.sym{stroke:#d6e8f1;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.pin{fill:#0b1a27;stroke:#8cb4c9;stroke-width:2;cursor:pointer}.pin:hover{fill:#2a718b;stroke:#b9f1ff}.pin.selected{fill:#f5c66d;stroke:#fff1c9;stroke-width:3}.pinlabel{fill:#b9cfdb;font-size:8px;pointer-events:none}.wire{fill:none;stroke:#58cfa9;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.junction{fill:#8bf0ce;stroke:#0c2b2c;stroke-width:1.5}.netlabel{fill:#8de8ca;font-size:9px;font-weight:700}.tasklist{display:grid;gap:7px;padding:10px}.task{display:flex;gap:8px;align-items:flex-start;padding:9px;border:1px solid #2c4a5e;border-radius:9px;background:#0d2030}.task .dot{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:#1b394d;color:#aac7d5;font-size:10px;flex:none}.task.done{border-color:#347e68}.task.done .dot{background:#1b684f;color:#d7fff0}.task b{font-size:11px;display:block}.task small{font-size:9px;color:var(--muted);display:block;margin-top:2px}.sidebody{padding:12px;font-size:11px;color:#bdd0db}.status{padding:11px;border:1px solid #31536a;border-radius:10px;background:#0d2030;margin-bottom:10px}.status b{display:block}.status p{margin:4px 0 0;color:#a8bfcd;font-size:10px}.legend{display:flex;gap:12px;flex-wrap:wrap;padding:0 10px 10px;color:#a9c0cd;font-size:9px}.legend span{display:flex;align-items:center;gap:5px}.swatch{width:9px;height:9px;border-radius:50%;background:#8cb4c9}.swatch.green{background:#64e0b5}.swatch.amber{background:#f3c46b}.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;transition:.2s;background:#183b50;border:1px solid #4d91aa;border-radius:10px;padding:10px 14px;z-index:20;max-width:90vw;font-size:11px;box-shadow:0 8px 25px #0008;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.toast.bad{background:#442633;border-color:#b45b70}.toast.good{background:#123c32;border-color:#49ac89}
 @media(max-width:760px){main{display:flex;flex-direction:column;padding:7px;gap:8px}.side{order:2}.canvas-scroll{max-height:none;height:64svh}.schematic{min-width:340px}.stage h1{font-size:15px}.sidebody{padding:9px}.sidebody .status{margin-bottom:7px}.toolbar button{flex:1}.head{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.overview{padding:12px 14px 14px;border-bottom:1px solid #29485d;background:linear-gradient(160deg,#102b3e,#0c1d2b)}
+.overviewtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.overview h2{font-size:14px;margin:0}.tag{font-size:9px;color:#8de8ca;border:1px solid #347965;border-radius:20px;padding:3px 7px;white-space:nowrap}
+.overview p{font-size:10px;color:#b7cbd6;margin:5px 0 9px}
+.refscroll{overflow-x:auto;border:1px solid #2e5065;border-radius:10px;background:#091925}
+.refsvg{display:block;width:100%;min-width:570px;height:auto}
+.refsvg text{font-family:system-ui,sans-serif}.refsvg .wire{stroke:#63d8b2;stroke-width:2.5;fill:none}.refsvg .sym{stroke:#dcebf2;stroke-width:1.7;fill:#132f43}.refsvg .node{fill:#75e4c2}.refsvg .lab{fill:#e8f4f8;font-size:11px;font-weight:700}.refsvg .sub{fill:#9fb9c8;font-size:9px}.refsvg .net{fill:#83e6c3;font-size:9px;font-weight:700}
+.netkey{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.netkey span{font-size:9px;color:#b6cbd6;background:#142f42;border:1px solid #294b60;border-radius:6px;padding:4px 6px}
 </style></head>
 <body>
 <header><div class="brand">✣ UAV-X Circuit Academy<small>M1 · REAL CIRCUIT WORKBENCH</small></div><div class="actions"><button id="sound">🔊 音效</button><button id="reset">重置</button><button class="primary" id="save">保存</button></div></header>
 <main>
 <section class="panel">
  <div class="stage"><h1>M1-01 · 4S 电池输入保护级</h1><p>把真实元器件的实际电气引脚连接成电路。先完成网络连接，再检查电路拓扑。参数暂定，不作为投板校核结论。</p><div class="progress"><i id="bar"></i></div></div>
+ <section class="overview">
+  <div class="overviewtop"><h2>M1-01 是什么？先看完整电路</h2><span class="tag">本关目标电路</span></div>
+  <p>这是飞控电源入口处的<strong>4S 电池输入保护级</strong>。它位于电池与后级 Buck 电源转换器之间，负责保险丝过流保护、TVS 瞬态抑制、P-MOS 反接保护，以及输出滤波。下图是本关五组网络全部连接后的参考原理图。</p>
+  <div class="refscroll">
+   <svg class="refsvg" viewBox="0 0 720 250" role="img" aria-label="4S电池输入保护级完整参考原理图">
+    <path class="wire" d="M52 72H145 M205 72H275 M365 72H430 M490 72H645"/>
+    <rect class="sym" x="145" y="57" width="60" height="30" rx="5"/><text class="lab" x="175" y="76" text-anchor="middle">F1</text><text class="sub" x="175" y="101" text-anchor="middle">保险丝</text>
+    <rect class="sym" x="275" y="51" width="90" height="42" rx="5"/><text class="lab" x="320" y="69" text-anchor="middle">Q1</text><text class="sub" x="320" y="82" text-anchor="middle">P-MOS</text>
+    <rect class="sym" x="645" y="53" width="55" height="38" rx="5"/><text class="lab" x="672" y="69" text-anchor="middle">J2</text><text class="sub" x="672" y="81" text-anchor="middle">Buck</text>
+    <rect class="sym" x="8" y="48" width="44" height="48" rx="5"/><text class="lab" x="30" y="68" text-anchor="middle">J1</text><text class="sub" x="30" y="81" text-anchor="middle">4S输入</text>
+    <text class="net" x="80" y="59">BAT+</text><text class="net" x="220" y="59">BAT_FUSED</text><text class="net" x="520" y="59">PROTECTED_BAT</text>
+    <path class="wire" d="M320 93V130H390V166 M320 130H250V166 M250 166H390"/>
+    <rect class="sym" x="215" y="166" width="70" height="30" rx="5"/><text class="lab" x="250" y="185" text-anchor="middle">ZD1</text>
+    <rect class="sym" x="355" y="166" width="70" height="30" rx="5"/><text class="lab" x="390" y="185" text-anchor="middle">R1</text>
+    <path class="wire" d="M250 196V216H390V196 M320 130V145H250V166 M390 196V216H535V72"/>
+    <text class="sub" x="320" y="158" text-anchor="middle">栅极钳位 / 下拉控制</text>
+    <path class="wire" d="M220 72V125H125V166 M125 196V226H570V72"/>
+    <rect class="sym" x="90" y="166" width="70" height="30" rx="5"/><text class="lab" x="125" y="185" text-anchor="middle">D1 TVS</text>
+    <path class="wire" d="M30 96V226H570 M30 226H570 M570 226V72"/>
+    <circle class="node" cx="220" cy="72" r="4"/><circle class="node" cx="570" cy="72" r="4"/>
+    <text class="net" x="46" y="242">GND 公共地网络</text>
+    <rect class="sym" x="470" y="150" width="48" height="28" rx="4"/><text class="lab" x="494" y="168" text-anchor="middle">C1</text>
+    <rect class="sym" x="530" y="150" width="48" height="28" rx="4"/><text class="lab" x="554" y="168" text-anchor="middle">C2</text>
+    <path class="wire" d="M494 150V72 M554 150V72 M494 178V226 M554 178V226"/>
+    <text class="sub" x="525" y="140" text-anchor="middle">输出滤波电容</text>
+   </svg>
+  </div>
+  <div class="netkey"><span>① 电池正极输入</span><span>② 保险丝后节点</span><span>③ 受保护电源输出</span><span>④ 公共地</span><span>⑤ MOS 栅极控制</span></div>
+  <p>学习方式：先对照上图理解电源路径和保护支路，再在下方元器件级原理图中完成右侧列出的五组网络。可以按自己的理解顺序连接，不要求逐条跟随提示。</p>
+ </section>
  <div class="head"><span>原理图工作区</span><span class="muted">SHEET 01 · INPUT PROTECTION</span></div>
  <div class="work">
   <div class="toolbar"><button id="hint">✦ 下一步提示</button><button id="undo">↶ 撤销</button><button id="clear">清除连线</button><button class="primary" id="check">✓ 检查电路</button></div>
