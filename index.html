@@ -3,44 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="UAV-X V1.0 四旋翼无人机原型项目公开介绍">
-<title>UAV-X V1.0｜项目主页</title>
+<meta name="theme-color" content="#08111f">
+<meta name="description" content="UAV-X V1.0 双语研发门户：四旋翼平台、飞控硬件、PX4 软件、机械设计与验证路线。">
+<title>UAV-X V1.0 | Engineering Project</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#263650;--text:#edf3fb;--muted:#a8b7cc;--accent:#67d5c2}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101d31 65%,#0b1220);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main,footer{max-width:980px;margin:auto;padding:24px}header{padding-top:64px;padding-bottom:42px}
-.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
-h1{font-size:clamp(2.4rem,8vw,4.8rem);line-height:1.05;margin:.5rem 0}h2{font-size:1.35rem;margin-top:0}
-.lead{font-size:1.15rem;color:var(--muted);max-width:700px}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 12px;margin:5px 6px 0 0;color:var(--muted);font-size:.88rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0}
-.card{background:rgba(18,29,48,.9);border:1px solid var(--line);border-radius:16px;padding:22px}
-.card p{color:var(--muted);margin-bottom:0}
-.notice{border-left:3px solid var(--accent);padding:12px 16px;background:rgba(103,213,194,.07);color:var(--muted);border-radius:0 10px 10px 0}
-footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:32px}
-a{color:var(--accent)}
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#263a55;--text:#edf4ff;--muted:#a8b8ce;--mint:#69e0c5;--blue:#83b7ff;--amber:#f1c77a;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:radial-gradient(ellipse at 78% -10%,#193b50 0,transparent 36%),linear-gradient(160deg,#08111f,#0c1728 55%,#08111f);color:var(--text);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:var(--max);margin:auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:#08111feF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.navin{max-width:var(--max);margin:auto;min-height:66px;padding:10px 24px;display:flex;align-items:center;gap:18px;justify-content:space-between}.brand{font-weight:850;letter-spacing:.04em}.brand b{color:var(--mint)}.links{display:flex;gap:16px;flex-wrap:wrap;font-size:.88rem}.links a{color:var(--muted)}
+.lang{display:flex;gap:6px}.lang button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:6px 11px;cursor:pointer}.lang button.active{background:var(--mint);color:#062019;border-color:var(--mint);font-weight:750}
+.hero{padding:88px 0 62px}.eyebrow{color:var(--mint);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(3.2rem,10vw,6.8rem);line-height:.98;letter-spacing:-.065em;margin:18px 0}.hero h1 span{color:var(--mint)}.hero p{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted);max-width:780px}.tags{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.tag{border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--muted);font-size:.82rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;padding:10px 16px;border-radius:10px;border:1px solid var(--line);font-weight:700}.btn.primary{background:var(--mint);color:#061b18;border-color:var(--mint)}
+section{padding:42px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.num{color:var(--mint);font-size:.78rem;letter-spacing:.15em;font-weight:800}.section-head h2{font-size:clamp(1.65rem,4vw,2.3rem);margin:4px 0}.sub{color:var(--muted);max-width:700px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{grid-column:span 4;background:linear-gradient(145deg,#13233a,#0f1a2b);border:1px solid var(--line);border-radius:17px;padding:22px}.card.wide{grid-column:span 6}.card.full{grid-column:1/-1}.card h3{margin:0 0 8px;font-size:1.12rem}.card p,.card li{color:var(--muted);margin-top:0}.card ul{padding-left:20px;margin-bottom:0}.micro{font-size:.82rem;color:var(--muted)}
+.arch{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch;margin-top:18px}.node{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:16px 12px;text-align:center}.node strong{display:block;color:var(--mint);margin-bottom:5px}.node span{font-size:.84rem;color:var(--muted)}.node.core{background:#12302f;border-color:#36786d}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{padding:20px;border-radius:15px;background:#0e1b2d;border:1px solid var(--line)}.metric b{font-size:1.7rem;color:var(--mint);display:block}.metric span{font-size:.87rem;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mint);font-weight:750}td{color:var(--muted)}
+.callout{border:1px solid #356b64;background:#102927;border-radius:15px;padding:18px 20px;color:#c8e9e2}.callout strong{color:var(--mint)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{border-top:2px solid var(--mint);padding:14px 12px;background:#0e1b2d;border-radius:0 0 12px 12px}.step b{display:block;margin-bottom:6px}.step p{color:var(--muted);font-size:.9rem;margin:0}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:.86rem;margin-top:35px}
+body[data-lang="zh"] .en,body[data-lang="en"] .zh{display:none!important}
+@media(max-width:800px){.links{display:none}.card{grid-column:span 6}.arch{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.wrap{padding:0 17px}.navin{padding:10px 17px}.hero{padding:62px 0 40px}.card,.card.wide{grid-column:1/-1}.metrics{grid-template-columns:1fr}.arch{grid-template-columns:1fr 1fr}.section-head{display:block}.timeline{grid-template-columns:1fr 1fr}th,td{padding:10px 7px;font-size:.85rem}}
 </style>
 </head>
-<body>
-<header>
-<div class="kicker">Independent engineering project</div>
-<h1>UAV-X <span style="color:var(--accent)">V1.0</span></h1>
-<p class="lead">四旋翼无人机原型项目。这里记录项目目标、系统层面的设计思路与开发进度；具体工程实现持续迭代，并以验证结果为准。</p>
-<span class="pill">Quadrotor</span><span class="pill">PX4 ecosystem</span><span class="pill">Prototype development</span>
+<body data-lang="zh">
+<nav><div class="navin"><div class="brand">UAV-<b>X</b> <span class="micro">V1.0</span></div>
+<div class="links"><a href="#overview">项目</a><a href="#architecture">架构</a><a href="#hardware">硬件</a><a href="#software">软件</a><a href="#validation">验证</a><a href="#security">资料</a></div>
+<div class="lang"><button id="zhBtn" class="active" type="button">中文</button><button id="enBtn" type="button">EN</button></div></div></nav>
+<header class="wrap hero" id="overview">
+<div class="eyebrow">Independent engineering · Prototype programme</div>
+<h1>UAV-<span>X</span><br>V1.0</h1>
+<p class="zh">一个围绕模块化飞控、自研控制与电源管理硬件，以及 PX4 软件生态构建的四旋翼无人机原型项目。公开页面记录系统设计方向、已确认的接口与机械要求，以及后续验证路径。</p>
+<p class="en">A quadrotor prototype programme built around a modular flight-control platform, custom control and power-management electronics, and the PX4 software ecosystem. This portal documents the system concept, confirmed interface and mechanical requirements, and the planned verification path.</p>
+<div class="tags"><span class="tag">QUADROTOR</span><span class="tag">PX4 ECOSYSTEM</span><span class="tag">CUSTOM FLIGHT CONTROLLER</span><span class="tag">MODULAR SYSTEM</span></div>
+<div class="actions"><a class="btn primary" href="#architecture"><span class="zh">探索系统架构</span><span class="en">Explore architecture</span></a><a class="btn" href="https://github.com/zhaofengzaisdu-code/uav-x-v1"><span class="zh">查看公开仓库 ↗</span><span class="en">Public repository ↗</span></a></div>
 </header>
-<main>
-<section class="grid">
-<article class="card"><h2>项目目标</h2><p>探索一套可扩展、可维护的四旋翼原型平台，关注飞行控制、供电管理、传感器融合与模块化集成。</p></article>
-<article class="card"><h2>系统思路</h2><p>飞控与电源管理作为核心控制平台；动力、电调、影像与无线链路采用模块化集成思路，降低自研复杂度。</p></article>
-<article class="card"><h2>开发原则</h2><p>先完成接口定义与设计审查，再进行电气验证、台架测试和受控飞行测试；未验证的指标不作为性能承诺。</p></article>
+<main class="wrap">
+<section>
+<div class="section-head"><div><div class="num">01 / PROJECT BRIEF</div><h2 class="zh">项目目标与设计原则</h2><h2 class="en">Mission & engineering principles</h2></div></div>
+<div class="grid">
+<article class="card"><h3 class="zh">平台目标</h3><h3 class="en">Platform objectives</h3><p class="zh">开发一套可扩展、可维护的四旋翼原型平台，覆盖飞行控制、供电管理、导航感知与任务载荷集成。</p><p class="en">Develop an extensible and maintainable quadrotor prototype spanning flight control, power management, navigation, sensing, and payload integration.</p></article>
+<article class="card"><h3 class="zh">模块化集成</h3><h3 class="en">Modular integration</h3><p class="zh">核心飞控硬件自主设计；电调、摄像头和数字图传优先采用成熟模块，以控制研发复杂度。</p><p class="en">The flight-control core is custom-designed. ESCs, camera, and digital video link are intended to use established modules to manage development complexity.</p></article>
+<article class="card"><h3 class="zh">工程验证优先</h3><h3 class="en">Verification first</h3><p class="zh">所有性能指标均作为设计目标，必须通过台架、地面和受控飞行测试验证后才能对外宣称。</p><p class="en">Performance figures remain design targets until substantiated through bench, ground, and controlled flight testing.</p></article>
+</div>
+<div class="metrics" style="margin-top:14px">
+<div class="metric"><b>20+ min</b><span class="zh">目标续航时间，尚未验证</span><span class="en">Target endurance; not yet verified</span></div>
+<div class="metric"><b>1080p</b><span class="zh">目标实时视频规格，取决于链路与载荷配置</span><span class="en">Target live-video resolution, subject to link and payload configuration</span></div>
+<div class="metric"><b>~1 km</b><span class="zh">目标视距图传距离，需链路预算、法规审查及实测</span><span class="en">Target line-of-sight video-link range; requires link budget, regulatory review, and field testing</span></div>
+</div>
+<p class="micro zh">以上为项目目标，不代表已实现的性能、认证或安全能力。</p><p class="micro en">These are programme goals, not claims of achieved performance, certification, or safety capability.</p>
 </section>
-<section class="card">
-<h2>当前开发状态</h2>
-<p>项目处于原型方案整理与工程设计阶段。已形成部分系统架构和机械接口方向；详细电路、PCB、器件选型、制造资料及性能数据仍需逐项验证和迭代。</p>
+<section id="architecture">
+<div class="section-head"><div><div class="num">02 / SYSTEM ARCHITECTURE</div><h2 class="zh">系统架构</h2><h2 class="en">System architecture</h2><p class="sub zh">采用“核心控制平台 + 外围模块”的系统划分，保持关键功能边界清晰，便于独立测试与后续扩展。</p><p class="sub en">A core-control-plus-peripherals architecture keeps functional boundaries clear and supports independent testing and future expansion.</p></div></div>
+<div class="arch">
+<div class="node"><strong class="zh">导航与感知</strong><strong class="en">Navigation & sensing</strong><span>GNSS · IMU · Barometer · Compass</span></div>
+<div class="node core"><strong class="zh">飞控核心</strong><strong class="en">Flight controller</strong><span>PX4 · State estimation · Control</span></div>
+<div class="node"><strong class="zh">电源管理</strong><strong class="en">Power management</strong><span>Input protection · Regulation · Monitoring</span></div>
+<div class="node"><strong class="zh">动力系统</strong><strong class="en">Propulsion</strong><span>ESC modules · Motors · Propellers</span></div>
+<div class="node"><strong class="zh">任务载荷与链路</strong><strong class="en">Payload & link</strong><span>Camera · Digital video · Telemetry</span></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<article class="card wide"><h3 class="zh">自研核心板</h3><h3 class="en">Custom core board</h3><p class="zh">飞控与电源管理二合一 PCB，承担控制计算、传感器接入、供电转换与状态监测。电机大电流由独立动力回路承担，不通过飞控 PCB 走线。</p><p class="en">A combined flight-control and power-management PCB handles control computing, sensor connectivity, power conversion, and monitoring. High motor current is carried by a separate propulsion power path, not routed through the flight-controller PCB.</p></article>
+<article class="card wide"><h3 class="zh">外围模块</h3><h3 class="en">Peripheral modules</h3><p class="zh">电调、影像与数字图传采用模块化连接思路。模块选择、协议适配、供电兼容性和电磁干扰仍需逐项验证。</p><p class="en">ESC, imaging, and digital video subsystems follow a modular integration approach. Module selection, protocol compatibility, power integrity, and EMI performance remain subject to validation.</p></article>
+</div>
 </section>
-<section style="margin-top:18px" class="notice">
-<strong>资料范围说明：</strong>本网站仅发布项目概览。未公开的原理图、PCB 源文件、完整 BOM、固件、制造文件及测试资料不属于本网站内容。请勿将敏感工程文件提交到此公开仓库。
+<section id="hardware">
+<div class="section-head"><div><div class="num">03 / HARDWARE ENGINEERING</div><h2 class="zh">硬件与机械设计</h2><h2 class="en">Hardware & mechanical design</h2><p class="sub zh">以下内容仅整理已讨论确认的系统级要求；具体电路实现、器件最终选型与 PCB 布局仍以受控工程版本为准。</p><p class="sub en">This section summarizes discussed system-level requirements. Detailed circuit implementation, final component selection, and PCB layout remain governed by the controlled engineering revision.</p></div></div>
+<div class="grid">
+<article class="card wide"><h3 class="zh">飞控 PCB 方向</h3><h3 class="en">Flight-controller PCB direction</h3><ul class="zh"><li>四层 FR-4 PCB，整体 X 形布局。</li><li>四条延伸臂等宽，末端略微加宽。</li><li>中心区域预留安装与主控电路空间。</li><li>表面工艺方向：黑色阻焊、沉金。</li></ul><ul class="en"><li>Four-layer FR-4 PCB with an overall X-shaped outline.</li><li>Four equal-width arms with slightly widened ends.</li><li>Central area reserved for mounting and core electronics.</li><li>Finish direction: black solder mask and ENIG.</li></ul></article>
+<article class="card wide"><h3 class="zh">安装接口要求</h3><h3 class="en">Mounting requirements</h3><ul class="zh"><li>中心安装孔阵列：20 × 20 mm，M2。</li><li>兼容 30.5 × 30.5 mm 安装孔距。</li><li>外形与孔位须在最终机械图和装配检查中复核。</li></ul><ul class="en"><li>Central mounting pattern: 20 × 20 mm, M2.</li><li>Compatibility with a 30.5 × 30.5 mm mounting pattern.</li><li>Outline and hole locations must be checked against the released mechanical drawing and assembly inspection.</li></ul></article>
+<article class="card"><h3 class="zh">电池与输入</h3><h3 class="en">Battery & input</h3><p class="zh">系统电池方向为 4S LiPo，标称 14.8 V，满电 16.8 V。输入保护、瞬态响应、热设计和欠压策略需要验证。</p><p class="en">The selected battery direction is 4S LiPo: 14.8 V nominal and 16.8 V fully charged. Input protection, transient response, thermal design, and low-voltage strategy require validation.</p></article>
+<article class="card"><h3 class="zh">扩展接口</h3><h3 class="en">Expansion interfaces</h3><p class="zh">已确定的接口类别包括 CAN、UART 与 I²C。连接器定义、电平、引脚分配和协议细节以最终接口控制文件为准。</p><p class="en">Confirmed interface categories include CAN, UART, and I²C. Connector definitions, voltage levels, pin assignments, and protocol details are controlled by the final interface specification.</p></article>
+<article class="card"><h3 class="zh">动力与结构边界</h3><h3 class="en">Propulsion & structural boundary</h3><p class="zh">飞控板用于控制与信号处理，不作为电机推力的主要承力结构；机架结构应独立承担动力载荷。</p><p class="en">The flight-controller PCB is for control and signal processing, not as the primary structural load path for motor thrust. The airframe must carry propulsion loads independently.</p></article>
+</div>
+</section>
+<section id="software">
+<div class="section-head"><div><div class="num">04 / SOFTWARE & AUTOPILOT</div><h2 class="zh">软件与 PX4 集成路线</h2><h2 class="en">Software & PX4 integration path</h2></div></div>
+<div class="grid">
+<article class="card"><h3>PX4 board integration</h3><p class="zh">建立自定义 board target 与 NuttX 配置，完成板级启动、时钟、外设和存储配置。</p><p class="en">Create a custom board target and NuttX configuration; bring up board startup, clocks, peripherals, and storage.</p></article>
+<article class="card"><h3>Drivers & sensors</h3><p class="zh">按最终硬件清单集成 IMU、气压计、磁力计、GNSS 等驱动，并验证时间同步、数据质量和冗余策略。</p><p class="en">Integrate IMU, barometer, magnetometer, and GNSS drivers against the released hardware list; verify timing, data quality, and redundancy strategy.</p></article>
+<article class="card"><h3>Control & interfaces</h3><p class="zh">实现执行器输出、遥测与外设接口适配，完成参数、启动脚本和故障处理配置。</p><p class="en">Implement actuator outputs, telemetry, and peripheral adaptation, followed by parameter, startup-script, and fault-handling configuration.</p></article>
+</div>
+<div class="callout" style="margin-top:14px"><strong class="zh">重要说明：</strong><span class="zh">PX4 兼容性不是仅凭芯片或接口即可成立。必须完成板级移植、驱动适配、执行器映射和整机验证；本项目当前不宣称已完成 PX4 飞行认证或可直接飞行。</span><strong class="en">Important:</strong><span class="en"> PX4 compatibility is not established by processor or interface choice alone. Board bring-up, driver adaptation, actuator mapping, and system validation are required. This project does not claim completed PX4 flight qualification or flight readiness.</span></div>
+</section>
+<section id="validation">
+<div class="section-head"><div><div class="num">05 / VERIFICATION PLAN</div><h2 class="zh">研发里程碑与验证计划</h2><h2 class="en">Development milestones & verification</h2><p class="sub zh">下列为建议的工程验证顺序，不代表相关测试已经完成。</p><p class="sub en">The following is a proposed engineering sequence, not a statement that these tests have been completed.</p></div></div>
+<div class="timeline">
+<div class="step"><b class="zh">阶段 A · 设计冻结</b><b class="en">Phase A · Design baseline</b><p class="zh">接口控制、原理图审查、PCB 规则、机械孔位与物料状态确认。</p><p class="en">Confirm interface control, schematic review, PCB rules, mechanical patterns, and component status.</p></div>
+<div class="step"><b class="zh">阶段 B · 板级验证</b><b class="en">Phase B · Board bring-up</b><p class="zh">限流上电、电源轨检查、时钟与调试口、传感器和通信总线测试。</p><p class="en">Current-limited power-up, rail checks, clocks and debug ports, sensor and bus tests.</p></div>
+<div class="step"><b class="zh">阶段 C · 软件与台架</b><b class="en">Phase C · Software & bench</b><p class="zh">PX4 移植、执行器输出验证、失效保护与硬件在环/台架测试。</p><p class="en">PX4 port, actuator-output checks, failsafe validation, and HIL/bench testing.</p></div>
+<div class="step"><b class="zh">阶段 D · 受控飞行</b><b class="en">Phase D · Controlled flight</b><p class="zh">完成安全审查后，逐步进行低风险飞行测试、日志分析与性能测量。</p><p class="en">After safety review, conduct staged low-risk flight tests, log analysis, and performance measurement.</p></div>
+</div>
+</section>
+<section id="security">
+<div class="section-head"><div><div class="num">06 / DOCUMENTATION & SECURITY</div><h2 class="zh">公开资料与保密边界</h2><h2 class="en">Public documentation & security boundary</h2></div></div>
+<div class="grid">
+<article class="card wide"><h3 class="zh">本网站公开</h3><h3 class="en">Published on this site</h3><ul class="zh"><li>项目目标、系统级架构和研发路线。</li><li>已确认的硬件类别、机械要求和接口类别。</li><li>经审查的设计说明、示意图、测试摘要和版本说明。</li></ul><ul class="en"><li>Project objectives, system-level architecture, and development roadmap.</li><li>Confirmed hardware categories, mechanical requirements, and interface classes.</li><li>Reviewed design notes, conceptual diagrams, test summaries, and release notes.</li></ul></article>
+<article class="card wide"><h3 class="zh">继续保密</h3><h3 class="en">Kept private</h3><ul class="zh"><li>完整原理图、PCB 源工程及可制造生产文件。</li><li>完整 BOM、采购与供应链信息。</li><li>未发布固件源代码、密钥、凭据和敏感配置。</li><li>未审查的内部测试数据与设计资料。</li></ul><ul class="en"><li>Complete schematics, PCB source projects, and fabrication-ready files.</li><li>Full BOM, procurement, and supply-chain details.</li><li>Unreleased firmware source, keys, credentials, and sensitive configuration.</li><li>Unreviewed internal test data and design material.</li></ul></article>
+</div>
+<div class="callout" style="margin-top:14px"><strong class="zh">仓库安全提示：</strong><span class="zh">本网站对应 GitHub 公开仓库。任何提交到该仓库的内容都应视为公开信息；删除文件并不保证从 Git 历史中彻底清除。敏感工程资料应保存在独立私有仓库，并在公开前进行人工审查。</span><strong class="en">Repository security:</strong><span class="en"> This site is backed by a public GitHub repository. Anything committed there must be treated as public; deleting a file does not guarantee removal from Git history. Keep sensitive engineering material in a separate private repository and review all material before publication.</span></div>
+</section>
+<section>
+<div class="section-head"><div><div class="num">07 / PROJECT STATUS</div><h2 class="zh">项目状态与版本说明</h2><h2 class="en">Project status & revision notes</h2></div></div>
+<div class="card full"><p class="zh">UAV-X V1.0 当前处于原型方案与工程设计推进阶段。此页面仅反映已讨论的设计方向与要求；候选器件、详细电路、机械尺寸、软件移植和性能数据均可能随设计审查与测试结果更新。正式变更应以受控工程文件和版本记录为准。</p><p class="en">UAV-X V1.0 is progressing through prototype definition and engineering design. This page reflects discussed directions and requirements only. Candidate components, detailed circuits, mechanical dimensions, software porting, and performance data may change following design reviews and test results. Controlled engineering files and revision records remain authoritative.</p><p class="micro">Website revision: public engineering overview · Last content update: 2026-12-28</p></div>
 </section>
 </main>
-<footer>UAV-X V1.0 · Project overview · This page describes an ongoing prototype, not a certified or production-ready aircraft.</footer>
+<footer><div class="wrap"><b>UAV-X V1.0</b> · Independent engineering prototype · <a href="https://github.com/zhaofengzaisdu-code/uav-x-v1">GitHub repository</a><p class="zh">本项目为研发原型，不代表已完成适航认证、法规批准或可投入实际运行。任何测试均应遵循当地法规和安全程序。</p><p class="en">This is an engineering prototype, not an airworthiness-certified, regulator-approved, or operational aircraft. All testing must follow applicable local regulations and safety procedures.</p></div></footer>
+<script>
+const body=document.body,zh=document.getElementById('zhBtn'),en=document.getElementById('enBtn');
+function setLang(v){body.dataset.lang=v;document.documentElement.lang=v==='zh'?'zh-CN':'en';zh.classList.toggle('active',v==='zh');en.classList.toggle('active',v==='en')}
+zh.addEventListener('click',()=>setLang('zh'));en.addEventListener('click',()=>setLang('en'));
+</script>
 </body></html>
