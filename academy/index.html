@@ -17,6 +17,51 @@
 .sim-note{font-size:9px;color:#91a9bd;line-height:1.55;margin-top:9px}
 @media(max-width:650px){.stage-nav{top:58px;padding:7px;gap:4px}.stage-nav button{min-width:0;padding:7px 5px;font-size:9px}.m3-grid{grid-template-columns:1fr}.control-row{grid-template-columns:66px 1fr 38px}.sim-card{padding:10px}}
 @media(prefers-reduced-motion:reduce){.merge-card,.merge-card:before{animation:none!important}.motor-track i{transition:none}}
+
+/* Mobile portrait layout: compact horizontal module shelf, immediately followed by the workbench */
+@media (max-width:650px) and (orientation:portrait){
+  main{display:flex;flex-direction:column;gap:7px;padding:6px}
+  .left{order:1}
+  .center{order:2;min-height:0}
+  .right{display:none}
+  .left .head{padding:8px 10px;font-size:12px}
+  .left .body{
+    display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;overflow-y:hidden;
+    padding:7px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;max-width:100%;
+  }
+  .left .cat{
+    flex:0 0 158px;min-width:158px;margin:0;padding:6px;
+    scroll-snap-align:start;border-radius:9px;
+  }
+  .left .catname{font-size:9px;margin:0 0 4px;white-space:nowrap}
+  .left .module{display:flex;width:100%;min-height:31px;margin:3px 0;padding:4px 5px;gap:5px}
+  .left .symbol{width:21px;height:21px;font-size:8px}
+  .left .module b{font-size:9px;line-height:1.15}
+  .left .module small{font-size:7px;line-height:1.1}
+  .task{padding:8px 9px;gap:6px}
+  .task>div:first-child b{font-size:12px}
+  .task>div:first-child small{font-size:9px}
+  .tools{gap:4px}
+  .tools button{padding:6px 5px;font-size:9px}
+  .guidebar{margin:6px 7px 0;padding:7px 8px;gap:7px}
+  .guideicon{width:22px;height:22px;font-size:13px}
+  .guidebar b{font-size:10px}
+  .guidebar p{font-size:9px;line-height:1.35}
+  .boardwrap{padding:6px}
+  .board{min-height:clamp(360px,52svh,500px);height:52svh;max-height:500px}
+  .hintline{font-size:8px;top:7px;left:8px}
+  .stage-nav{top:58px}
+}
+@media (max-width:650px) and (orientation:landscape){
+  main{padding:5px;gap:5px}
+  .left .body{display:flex;overflow-x:auto;gap:6px}
+  .left .cat{flex:0 0 150px;margin:0}
+  .center{min-height:0}
+  .board{min-height:360px;height:62svh}
+  .right{display:none}
+}
+
 </style></head><body>
 <header><div class="brand">✣ UAV-X Circuit Academy<small>M1 · INTERACTIVE WORKBENCH</small></div><div class="actions"><button id="sound">🔊 音效开</button><button class="desktop" id="reset">重置</button><button class="primary" id="save">保存</button></div></header>
 <nav class="stage-nav" aria-label="学习阶段"><button class="active" data-stage="m1">M1 模块搭建</button><button data-stage="m2">M2 电气检查</button><button data-stage="m3">M3 电机响应</button></nav>
