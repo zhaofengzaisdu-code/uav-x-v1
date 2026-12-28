@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="UAV-X V1.0 四旋翼无人机原型项目公开介绍">
+<title>UAV-X V1.0｜项目主页</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#263650;--text:#edf3fb;--muted:#a8b7cc;--accent:#67d5c2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101d31 65%,#0b1220);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:980px;margin:auto;padding:24px}header{padding-top:64px;padding-bottom:42px}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2.4rem,8vw,4.8rem);line-height:1.05;margin:.5rem 0}h2{font-size:1.35rem;margin-top:0}
+.lead{font-size:1.15rem;color:var(--muted);max-width:700px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 12px;margin:5px 6px 0 0;color:var(--muted);font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0}
+.card{background:rgba(18,29,48,.9);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card p{color:var(--muted);margin-bottom:0}
+.notice{border-left:3px solid var(--accent);padding:12px 16px;background:rgba(103,213,194,.07);color:var(--muted);border-radius:0 10px 10px 0}
+footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:32px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+<div class="kicker">Independent engineering project</div>
+<h1>UAV-X <span style="color:var(--accent)">V1.0</span></h1>
+<p class="lead">四旋翼无人机原型项目。这里记录项目目标、系统层面的设计思路与开发进度；具体工程实现持续迭代，并以验证结果为准。</p>
+<span class="pill">Quadrotor</span><span class="pill">PX4 ecosystem</span><span class="pill">Prototype development</span>
+</header>
+<main>
+<section class="grid">
+<article class="card"><h2>项目目标</h2><p>探索一套可扩展、可维护的四旋翼原型平台，关注飞行控制、供电管理、传感器融合与模块化集成。</p></article>
+<article class="card"><h2>系统思路</h2><p>飞控与电源管理作为核心控制平台；动力、电调、影像与无线链路采用模块化集成思路，降低自研复杂度。</p></article>
+<article class="card"><h2>开发原则</h2><p>先完成接口定义与设计审查，再进行电气验证、台架测试和受控飞行测试；未验证的指标不作为性能承诺。</p></article>
+</section>
+<section class="card">
+<h2>当前开发状态</h2>
+<p>项目处于原型方案整理与工程设计阶段。已形成部分系统架构和机械接口方向；详细电路、PCB、器件选型、制造资料及性能数据仍需逐项验证和迭代。</p>
+</section>
+<section style="margin-top:18px" class="notice">
+<strong>资料范围说明：</strong>本网站仅发布项目概览。未公开的原理图、PCB 源文件、完整 BOM、固件、制造文件及测试资料不属于本网站内容。请勿将敏感工程文件提交到此公开仓库。
+</section>
+</main>
+<footer>UAV-X V1.0 · Project overview · This page describes an ongoing prototype, not a certified or production-ready aircraft.</footer>
+</body></html>
