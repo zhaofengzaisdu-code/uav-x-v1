@@ -30,73 +30,49 @@ main{max-width:1120px;margin:auto;padding:12px;display:grid;grid-template-column
   <div class="overviewtop"><h2>M1-01 · 4S 电池输入保护级原理图</h2><span class="tag">完整电路参考</span></div>
   <p>先阅读这张完整原理图，理解电源主路径、TVS 对地保护、MOS 栅极控制和输出滤波。下方工作区使用同一组器件与引脚，完成五组网络连接。器件参数仍为候选值，尚未完成投板校核。</p>
   <div class="refscroll">
-   <svg class="refsvg" viewBox="0 0 760 390" role="img" aria-label="4S电池输入保护级完整电路原理图">
-    <defs><marker id="gndmark" markerWidth="8" markerHeight="8" refX="4" refY="4"><path d="M0 0L8 4L0 8Z" fill="#8daaba"/></marker></defs>
+   <svg class="refsvg" viewBox="0 0 760 390" role="img" aria-label="4S电池输入保护级电路参考原理图">
     <g class="wire">
-     <!-- battery positive and fuse -->
-     <path d="M45 82H120 M170 82H250"/>
-     <!-- fused rail to PMOS source -->
-     <path d="M250 82H330"/>
-     <!-- PMOS drain to protected output -->
-     <path d="M410 82H660"/>
-     <!-- battery ground to common ground rail -->
-     <path d="M45 245H700"/>
-     <!-- TVS shunt branch -->
-     <path d="M250 82V145 M250 185V245"/>
-     <!-- MOS gate control branch -->
-     <path d="M370 122V190H470 M470 190V245"/>
-     <path d="M370 190H370"/>
-     <!-- zener from source to gate -->
-     <path d="M290 82V190H320 M360 190H370"/>
-     <!-- output capacitors -->
-     <path d="M535 82V145 M535 185V245 M600 82V145 M600 185V245"/>
-     <!-- connector ground lead -->
-     <path d="M45 115V245 M700 115V245"/>
+     <path d="M45 82H120 M170 82H340 M420 82H700"/>
+     <path d="M45 115V300H700 M45 300H700"/>
+     <path d="M250 82V145 M250 190V300"/>
+     <path d="M380 125V210H470 M470 210V255"/>
+     <path d="M300 82V170 M300 190V210H380"/>
+     <path d="M535 82V145 M535 190V300 M610 82V145 M610 190V300"/>
+     <path d="M700 115V300"/>
     </g>
     <g class="sym">
-     <!-- J1 -->
-     <rect x="12" y="62" width="33" height="40" rx="4"/><circle cx="28" cy="75" r="3"/><circle cx="28" cy="90" r="3"/>
-     <!-- F1 -->
+     <rect x="12" y="62" width="33" height="53" rx="4"/><circle cx="28" cy="76" r="3"/><circle cx="28" cy="99" r="3"/>
      <rect x="120" y="68" width="50" height="28" rx="4"/><path d="M130 82H160"/>
-     <!-- TVS -->
-     <path d="M234 145H266 M234 185H266 M250 145V185"/><path d="M238 153L262 153 M238 177L262 177"/>
-     <!-- Q1 P-channel MOSFET simplified IEC-like symbol -->
-     <rect x="330" y="57" width="80" height="50" rx="5"/><path d="M350 70V94 M390 70V94 M350 82H330 M390 82H410"/><text x="370" y="87" class="inside">P-MOS</text>
-     <!-- ZD1 clamp between source and gate -->
-     <path d="M290 175L290 205 M278 175H302 M278 205H302 M278 181L284 175 M296 205L302 199"/>
-     <!-- R1 gate pull-down -->
-     <path d="M470 190L462 196L478 204L462 212L478 220L470 226"/>
-     <!-- C1 C2 -->
-     <path d="M523 145H547 M523 185H547 M535 145V185 M588 145H612 M588 185H612 M600 145V185"/>
-     <!-- J2 -->
-     <rect x="660" y="62" width="40" height="53" rx="4"/><circle cx="680" cy="77" r="3"/><circle cx="680" cy="99" r="3"/>
+     <rect x="225" y="145" width="50" height="45" rx="4"/><text class="inside" x="250" y="172">TVS</text>
+     <rect x="340" y="55" width="80" height="70" rx="5"/><text class="inside" x="380" y="82">P-MOS</text><path d="M340 82H330 M420 82H430 M380 125V135"/>
+     <path d="M300 170L300 190 M287 170H313 M287 190H313 M287 176L294 170 M306 190L313 184"/>
+     <path d="M470 210L462 219L478 228L462 237L478 246L470 255"/>
+     <path d="M523 145H547 M523 190H547 M535 145V190 M598 145H622 M598 190H622 M610 145V190"/>
+     <rect x="680" y="62" width="40" height="53" rx="4"/><circle cx="700" cy="76" r="3"/><circle cx="700" cy="99" r="3"/>
     </g>
     <g class="lab">
      <text x="28" y="48" text-anchor="middle">J1</text><text x="145" y="51" text-anchor="middle">F1</text>
-     <text x="250" y="130" text-anchor="middle">D1 · TVS</text><text x="370" y="43" text-anchor="middle">Q1 · P-MOS</text>
-     <text x="290" y="164" text-anchor="middle">ZD1</text><text x="470" y="176" text-anchor="middle">R1</text>
-     <text x="535" y="130" text-anchor="middle">C1</text><text x="600" y="130" text-anchor="middle">C2</text>
-     <text x="680" y="48" text-anchor="middle">J2</text>
+     <text x="250" y="132" text-anchor="middle">D1</text><text x="380" y="42" text-anchor="middle">Q1</text>
+     <text x="300" y="157" text-anchor="middle">ZD1</text><text x="470" y="195" text-anchor="middle">R1</text>
+     <text x="535" y="132" text-anchor="middle">C1</text><text x="610" y="132" text-anchor="middle">C2</text><text x="700" y="48" text-anchor="middle">J2</text>
     </g>
     <g class="sub">
-     <text x="28" y="124" text-anchor="middle">BAT+ / GND</text><text x="145" y="111" text-anchor="middle">3.15A*</text>
-     <text x="250" y="207" text-anchor="middle">并联至 GND</text><text x="290" y="222" text-anchor="middle">12V*</text>
-     <text x="470" y="242" text-anchor="middle">100kΩ*</text><text x="535" y="204" text-anchor="middle">100nF*</text>
-     <text x="600" y="204" text-anchor="middle">47µF*</text><text x="680" y="132" text-anchor="middle">VIN / GND</text>
+     <text x="28" y="132" text-anchor="middle">1 BAT+ / 2 GND</text><text x="145" y="111" text-anchor="middle">3.15A*</text>
+     <text x="250" y="207" text-anchor="middle">双向 TVS</text><text x="300" y="224" text-anchor="middle">12V*</text>
+     <text x="470" y="275" text-anchor="middle">100kΩ*</text><text x="535" y="210" text-anchor="middle">100nF*</text>
+     <text x="610" y="210" text-anchor="middle">47µF*</text><text x="700" y="132" text-anchor="middle">1 VIN / 2 GND</text>
+     <text x="340" y="145" text-anchor="end">G</text><text x="343" y="70">S</text><text x="416" y="70">D</text>
     </g>
     <g class="net">
-     <text x="82" y="72" text-anchor="middle">BAT+</text><text x="210" y="72" text-anchor="middle">BAT_FUSED</text>
-     <text x="455" y="72" text-anchor="middle">PROTECTED_BAT</text><text x="375" y="265" text-anchor="middle">GND · 公共地</text>
+     <text x="78" y="72" text-anchor="middle">BAT+</text><text x="220" y="72" text-anchor="middle">BAT_FUSED</text>
+     <text x="535" y="72" text-anchor="middle">PROTECTED_BAT</text><text x="380" y="325" text-anchor="middle">GND · 公共地</text>
     </g>
-    <g fill="#75e4c2"><circle cx="250" cy="82" r="4"/><circle cx="250" cy="245" r="4"/><circle cx="370" cy="190" r="4"/><circle cx="535" cy="82" r="4"/><circle cx="600" cy="82" r="4"/></g>
+    <g fill="#75e4c2"><circle cx="250" cy="82" r="4"/><circle cx="300" cy="82" r="4"/><circle cx="380" cy="210" r="4"/><circle cx="535" cy="82" r="4"/><circle cx="610" cy="82" r="4"/></g>
     <g class="sub">
-     <text x="45" y="285">电源主路径：J1 → F1 → BAT_FUSED → Q1 → PROTECTED_BAT → J2</text>
-     <text x="45" y="304">保护支路：D1 从 BAT_FUSED 并联到 GND；ZD1 跨接 Q1 源极与栅极；R1 将栅极下拉至 GND。</text>
-     <text x="45" y="323">滤波支路：C1、C2 并联在 PROTECTED_BAT 与 GND 之间。</text>
-     <text x="45" y="355">* 标注值为候选参数；符号为教学用简化表示，正式工程原理图与器件封装仍需校核。</text>
+     <text x="45" y="350">电源主路径：J1.1 → F1.1/F1.2 → BAT_FUSED → Q1.S/Q1.D → PROTECTED_BAT → J2.1</text>
+     <text x="45" y="367">并联支路：D1 接 BAT_FUSED 与 GND；ZD1 接 Q1.S 与 Q1.G；R1 接 Q1.G 与 GND；C1/C2 接输出与 GND。</text>
     </g>
-   </svg>
-  </div>
+   </svg>  </div>
   <p>五组网络就是这张原理图中的实际电气连接。请根据图中的网络关系，自主完成下方工作区接线；提示功能只在需要时使用。</p>
  </section>
  <div class="head"><span>原理图工作区</span><span class="muted">SHEET 01 · INPUT PROTECTION</span></div>
