@@ -27,73 +27,63 @@ main{max-width:1120px;margin:auto;padding:12px;display:grid;grid-template-column
 <section class="panel">
  <div class="stage"><h1>M1-01 · 4S 电池输入保护级</h1><p>把真实元器件的实际电气引脚连接成电路。先完成网络连接，再检查电路拓扑。参数暂定，不作为投板校核结论。</p><div class="progress"><i id="bar"></i></div></div>
  <section class="overview">
-  <div class="overviewtop"><h2>M1-01 · 4S 电池输入保护级原理图</h2><span class="tag">完整电路参考</span></div>
-  <p>先阅读这张完整原理图，理解电源主路径、TVS 对地保护、MOS 栅极控制和输出滤波。下方工作区使用同一组器件与引脚，完成五组网络连接。器件参数仍为候选值，尚未完成投板校核。</p>
+  <div class="overviewtop"><h2>M1-01 · 4S 电池输入保护级原理图</h2><span class="tag">工程符号视图 · Rev A</span></div>
+  <p>主路径：J1 → F1 → Q1 → J2。D1 跨接保险丝后输入与 GND；ZD1 限制 Q1 栅源电压；R1 将栅极下拉；C1/C2 为输出滤波。Q1 采用 P-MOS 反接保护方向：D 接输入，S 接输出。</p>
   <div class="refscroll">
-   <svg class="refsvg" viewBox="0 0 900 500" role="img" aria-label="M1-01标准电气原理图，黑色线条表示真实电气连接">
+   <svg class="refsvg" viewBox="0 0 1000 520" role="img" aria-label="M1-01输入保护电路工程原理图">
     <g class="wire">
-     <path d="M70 105H145 M205 105H350 M350 105H520V145"/>
-     <path d="M520 255V310H790V105"/>
-     <path d="M350 105V180 M350 250V365"/>
-     <path d="M520 145H450V155 M450 195V200H470"/>
-     <path d="M470 200V230 M470 280V365"/>
-     <path d="M700 105V205 M700 255V365 M750 105V205 M750 255V365"/>
-     <path d="M70 105V330 M70 365H790 M790 105V330"/>
+     <path d="M90 130H165 M225 130H490V285H465 M465 205V75H910V130"/>
+     <path d="M310 130V205 M310 285V390H115V365 M115 365H910 M910 130V365"/>
+     <path d="M415 245H365V315 M365 365V390H115"/>
+     <path d="M465 75H415V155 M415 215V245"/>
+     <path d="M680 130V205 M680 245V390 M790 130V205 M790 245V390"/>
     </g>
     <g class="sym">
-     <path d="M70 88V122 M58 96H82 M62 114H78"/>
-     <rect x="145" y="93" width="60" height="24"/><path d="M153 105H197"/>
-     <path d="M334 195H366 M350 180V195 M350 250V365 M338 210L350 195L362 210 M338 235L350 250L362 235"/>
-     <!-- Q1 P-channel MOSFET symbol: gate left, source top, drain bottom -->
-     <path d="M520 145V165 M520 235V255 M520 165V235 M500 175V225 M470 200H500 M520 151V164 M515 158L520 164L525 158"/>
-     <path d="M520 145H535 M520 255H535"/>
-     <path d="M450 155V165 M440 165H460 M440 195H460 M450 195V200"/>
-     <path d="M470 230L460 238L480 248L460 258L480 268L470 280"/>
-     <path d="M690 205H710 M690 255H710 M740 205H760 M740 255H760"/>
-     <path d="M335 390H365 M340 397H360 M346 404H354"/>
-     <path d="M455 390H485 M460 397H480 M466 404H474"/>
-     <path d="M685 390H715 M690 397H710 M696 404H704"/>
-     <path d="M735 390H765 M740 397H760 M746 404H754"/>
-     <path d="M790 88V122 M778 96H802 M782 114H798"/>
+     <!-- J1 two-pin connector -->
+     <rect x="45" y="108" width="45" height="44"/><circle cx="67" cy="130" r="5"/><path d="M45 365H90"/>
+     <!-- IEC fuse -->
+     <rect x="165" y="118" width="60" height="24"/><path d="M175 130H215"/>
+     <!-- Bidirectional TVS: opposed avalanche diode marks -->
+     <path d="M295 205H325 M295 285H325 M295 205L310 225L325 205 M295 285L310 265L325 285 M295 222L302 216 M318 274L325 268"/>
+     <!-- P-channel MOSFET: D input bottom, S output top, G left -->
+     <path d="M465 205V225 M465 265V285 M465 225V265 M440 230V260 M415 245H440 M465 205L455 215 M465 205L475 215"/>
+     <!-- Zener from source to gate -->
+     <path d="M400 155H430 M400 215H430 M400 155L430 175L400 195 M400 195L430 215 M395 150L401 144 M429 209L435 215"/>
+     <!-- IEC resistor -->
+     <path d="M365 315V325 M365 355V365"/><rect x="353" y="325" width="24" height="30"/>
+     <!-- C1 non-polarized capacitor -->
+     <path d="M668 205H692 M668 245H692 M680 205V245"/>
+     <!-- C2 polarized capacitor -->
+     <path d="M778 205H802 M778 245H802 M790 205V245 M800 205Q817 225 800 245"/>
+     <!-- J2 connector -->
+     <rect x="910" y="108" width="45" height="44"/><circle cx="932" cy="130" r="5"/><path d="M910 365H955"/>
+     <!-- ground -->
+     <path d="M115 390V402 M97 402H133 M103 408H127 M109 414H121"/>
     </g>
+    <g class="node"><circle cx="310" cy="130" r="4"/><circle cx="465" cy="130" r="4"/><circle cx="680" cy="130" r="4"/><circle cx="790" cy="130" r="4"/><circle cx="365" cy="245" r="4"/><circle cx="680" cy="390" r="4"/><circle cx="790" cy="390" r="4"/></g>
     <g class="lab">
-     <text x="70" y="70" text-anchor="middle">J1</text><text x="175" y="70" text-anchor="middle">F1</text>
-     <text x="350" y="165" text-anchor="middle">D1 · SMBJ18CA</text>
-     <text x="565" y="80" text-anchor="middle">Q1 · ZXMP6A17GTA</text>
-     <text x="480" y="195" text-anchor="end">ZD1</text><text x="630" y="245">R1</text>
-     <text x="700" y="185" text-anchor="middle">C1</text><text x="750" y="185" text-anchor="middle">C2</text>
-     <text x="790" y="70" text-anchor="middle">J2</text>
+     <text x="67" y="88" text-anchor="middle">J1</text><text x="195" y="92" text-anchor="middle">F1</text>
+     <text x="310" y="185" text-anchor="middle">D1 · SMBJ18CA*</text>
+     <text x="510" y="245">Q1 · ZXMP6A17GTA*</text>
+     <text x="390" y="142" text-anchor="end">ZD1 · 12V*</text>
+     <text x="395" y="320">R1 · 100kΩ*</text>
+     <text x="680" y="180" text-anchor="middle">C1</text><text x="680" y="270" text-anchor="middle">100nF / 50V*</text>
+     <text x="790" y="180" text-anchor="middle">C2</text><text x="790" y="270" text-anchor="middle">47µF / 50V*</text>
+     <text x="932" y="88" text-anchor="middle">J2</text>
     </g>
     <g class="sub">
-     <text x="70" y="135">1 BAT+ / 2 GND</text>
-     <text x="175" y="135" text-anchor="middle">3.15 A*</text>
-     <text x="350" y="270" text-anchor="middle">双向 TVS</text>
-     <text x="600" y="300" text-anchor="middle">100 kΩ*</text>
-     <text x="480" y="265" text-anchor="middle">12 V*</text>
-     <text x="700" y="280" text-anchor="middle">100 nF*</text>
-     <text x="750" y="280" text-anchor="middle">47 µF*</text>
-     <text x="790" y="135" text-anchor="middle">1 VIN / 2 GND</text>
-     <text x="540" y="137">S</text><text x="540" y="220">D</text><text x="495" y="180" text-anchor="end">G</text>
-    </g>
-    <g class="net">
-     <text x="110" y="94" text-anchor="middle">BAT+</text>
-     <text x="280" y="94" text-anchor="middle">BAT_FUSED</text>
-     <text x="700" y="94" text-anchor="middle">PROTECTED_BAT</text>
-     <text x="430" y="350" text-anchor="middle">GND</text>
-    </g>
-    <g class="node">
-     <circle cx="350" cy="105" r="4"/><circle cx="520" cy="105" r="4"/>
-     <circle cx="600" cy="190" r="4"/><circle cx="700" cy="105" r="4"/>
-     <circle cx="750" cy="105" r="4"/>
-    </g>
-    <g class="sub">
-     <text x="35" y="445">Q1 封装：SOT-223 顶视图：1=S，2=D，3=G，4=大散热片 D。</text>
-     <text x="35" y="463">原理图电气端子：G、S、D；PCB 封装焊盘映射需与制造商封装图/EDA 封装库逐项核对。</text>
-     <text x="35" y="481">* 参数为候选值。此图用于说明拓扑，最终网络连接与器件符号须经 KiCad/EDA ERC 和数据手册校核。</text>
+     <text x="67" y="165" text-anchor="middle">1 BAT+</text><text x="67" y="350" text-anchor="middle">2 GND</text>
+     <text x="195" y="165" text-anchor="middle">3.15A*</text>
+     <text x="465" y="195" text-anchor="middle">S · pin 1</text><text x="465" y="310" text-anchor="middle">D · pin 2</text><text x="432" y="238" text-anchor="end">G · pin 3</text>
+     <text x="932" y="165" text-anchor="middle">1 VIN</text><text x="932" y="350" text-anchor="middle">2 GND</text>
+     <text x="245" y="115">BAT_FUSED</text><text x="720" y="62" text-anchor="middle">PROTECTED_BAT</text><text x="850" y="420">GND</text>
+     <text x="30" y="465">Q1 封装顶视图：1=S，2=D，3=G，4=散热片 D（与 2 同网）。原理图电气端子为 G、S、D。</text>
+     <text x="30" y="485">Q1：D 接 BAT_FUSED，S 接 PROTECTED_BAT；ZD1 阴极接 S、阳极接 G；R1 从 G 接 GND。</text>
+     <text x="30" y="505">* 参数均为候选值；TVS/保险丝配合、MOS 热设计、瞬态裕量及 ERC 尚未完成，不可直接投板。</text>
     </g>
    </svg>
   </div>
-  <p>五组网络就是这张原理图中的实际电气连接。请根据图中的网络关系，自主完成下方工作区接线；提示功能只在需要时使用。</p>
+  <p>五组接线任务按三个电气端子设置；Q1 封装散热焊盘 D 与 D 引脚同网。C1 为非极性电容符号，C2 为带极性标记的候选铝电解电容。</p>
  </section>
  <div class="head"><span>原理图工作区</span><span class="muted">SHEET 01 · INPUT PROTECTION</span></div>
  <div class="work">
@@ -107,7 +97,7 @@ main{max-width:1120px;margin:auto;padding:12px;display:grid;grid-template-column
  <div class="tasklist" id="tasks"></div>
  <div class="sidebody">
   <div class="status"><b id="stateTitle">等待连接</b><p id="stateText">点击一个器件引脚，再点击另一个引脚建立连接。多个引脚可以加入同一个网络，形成真实分支。</p></div>
-  <div class="status"><b>本关元器件</b><p>J1 电池接口 · F1 保险丝 · D1 双向 TVS · Q1 P-MOS（SOT-223，D端含散热焊盘）· R1 栅极电阻 · ZD1 栅源钳位 · C1/C2 输入电容 · J2 后级 Buck 接口。</p></div>
+  <div class="status"><b>本关元器件</b><p>J1 电池接口 · F1 保险丝 · D1 双向 TVS · Q1 P-MOS（SOT-223；1=S、2=D、3=G、4=散热片D）· R1 栅极电阻 · ZD1 栅源钳位 · C1/C2 输入电容 · J2 后级 Buck 接口。</p></div>
   <div class="status"><b>工程状态</b><p>4S LiPo：14.8V 标称 / 16.8V 满电；2A 持续 / 3A 峰值；Buck 输入耐压目标 36V。器件型号与参数均为候选，后续校核。</p></div>
   <div class="status"><b>操作说明</b><p>点击引脚 A，再点击引脚 B。要建立分支时，点击已连接网络上的任意引脚，再点击新引脚。拖动元器件可以调整布局。</p></div>
  </div>
@@ -127,8 +117,8 @@ const parts=[
 ];
 const expected=[
 {label:"电池正极输入",pins:["J1.1","F1.1"]},
-{label:"保险丝后电源节点",pins:["F1.2","D1.1","Q1.1","ZD1.1"]},
-{label:"受保护电源输出",pins:["Q1.2","C1.1","C2.1","J2.1"]},
+{label:"保险丝后电源节点",pins:["F1.2","D1.1","Q1.2","ZD1.1"]},
+{label:"受保护电源输出",pins:["Q1.1","C1.1","C2.1","J2.1"]},
 {label:"公共地网络",pins:["J1.2","D1.2","R1.2","C1.2","C2.2","J2.2"]},
 {label:"MOSFET 栅极控制",pins:["Q1.3","R1.1","ZD1.2"]}
 ];
