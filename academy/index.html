@@ -25,11 +25,11 @@ main{max-width:1160px;margin:auto;padding:12px;display:grid;grid-template-column
 <div class="intro" id="connectHint">连接规则：先选择一个模块，再选择它应连接的下游模块。游戏会检查逻辑接口兼容性；每条正确连接都会保留在系统图中。建议从电池和供电链开始。</div>
 <div class="filters" id="filters"></div>
 <div class="modules" id="moduleTray"></div>
-<div class="head" style="margin:12px -12px 8px;padding:10px 12px">已建立的系统连接 <span id="edgeCount" class="muted">0 / 17</span></div>
+<div class="head" style="margin:12px -12px 8px;padding:10px 12px">已建立的系统连接 <span id="edgeCount" class="muted">0 / 18</span></div>
 <div class="linklist" id="links"></div>
 </section>
 <section class="view hidden" id="remote">
-<div class="intro" id="remoteLock">完成18个模块的17条系统连接后，手机遥控器将解锁。</div>
+<div class="intro" id="remoteLock">完成18个模块的18条系统连接后，手机遥控器将解锁。</div>
 <div id="remoteBody" class="hidden">
 <div class="remote">
 <div class="stick"><label>油门 / THROTTLE <output id="thOut">50%</output></label><input id="throttle" type="range" min="0" max="100" value="50"></div>
@@ -44,7 +44,7 @@ main{max-width:1160px;margin:auto;padding:12px;display:grid;grid-template-column
 <aside class="panel side"><div class="head">学习进度 <span class="muted">M1-01</span></div><div class="sidebody">
 <div class="status"><b id="stateTitle">认识系统</b><p id="stateText">先查看系统总览，再进入模块连接。</p></div>
 <div id="tasks"></div>
-<div class="status"><b>本关目标</b><p>18个模块、17条正确逻辑连接；供电链正确组合；解锁手机遥控并观察四路电机输出。</p></div>
+<div class="status"><b>本关目标</b><p>18个模块、18条正确逻辑连接；供电链正确组合；解锁手机遥控并观察四路电机输出。</p></div>
 <div class="status"><b>真实电路原则</b><p>模块逻辑端口是教学抽象。具体器件型号、封装、物理引脚和原理图必须在 M2 使用经过核对的 KiCad 原始资料，不会用虚构引脚冒充。</p></div>
 <button class="primary" id="hint" style="width:100%">✦ 给我一个提示</button>
 </div></aside></main><div class="toast" id="toast"></div>
@@ -87,7 +87,7 @@ function drawTasks(){let tasks=[["浏览系统总览",true],["建立18个模块�
 function render(){drawOverview();drawFilters();drawTray();drawLinks();drawTasks();updateMixer()}
 function choose(id){if(!selected){selected=id;toast("已选择 "+id+"，再选择它的下游模块");drawTray();return}if(selected===id){selected=null;drawTray();return}let a=selected,b=id;selected=null;let edge=edges.find(e=>e[0]===a&&e[1]===b);if(!edge){let reverse=edges.find(e=>e[0]===b&&e[1]===a);beep(false);toast(reverse?"连接方向反了：请从上游模块连接到下游模块。":"接口不兼容或不属于本关连接路径，请查看模块输入/输出。","bad");drawTray();return}if(connected.some(e=>e[0]===a&&e[1]===b)){toast("这条连接已经建立");drawTray();return}history.push([...connected]);connected.push(edge);beep(true);toast("连接成功："+edge[2],"good");save();render();if(complete()){beep(true);toast("18个模块全部组合成功！手机遥控已解锁。","good")}}
 function mixer(){let t=+$("throttle").value/100,r=+$("roll").value/100,p=+$("pitch").value/100,y=+$("yaw").value/100; // Educational X-frame mixer; normalized and clipped.
-let vals=[t-p+r-y,t+p-r-y,t+p+r+y,t-p-r+y].map(v=>Math.max(0,Math.min(1,v/2+0.5)));return vals}
+let vals=[t+0.35*(-p+r-y),t+0.35*(p-r-y),t+0.35*(p+r+y),t+0.35*(-p-r+y)].map(v=>Math.max(0,Math.min(1,v)));return vals}
 function updateMixer(){if(!$("motors"))return;let vals=mixer();$("motors").innerHTML=vals.map((v,i)=>'<div class="motor"><b>电机 M'+(i+1)+'</b><div class="bar"><i style="width:'+(v*100)+'%"></i></div><small>'+Math.round(v*100)+'% · '+(["前右","后右","后左","前左"][i])+'</small></div>').join("");$("thOut").textContent=$("throttle").value+"%";$("rollOut").textContent=$("roll").value;$("pitchOut").textContent=$("pitch").value;$("yawOut").textContent=$("yaw").value}
 document.addEventListener("click",e=>{let b=e.target.closest("[data-tab]");if(b){document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["overview","connect","remote"].forEach(v=>$(v).classList.toggle("hidden",v!==b.dataset.tab));return}b=e.target.closest("[data-filter]");if(b){filter=b.dataset.filter;drawFilters();drawTray();return}b=e.target.closest("[data-module]");if(b)choose(b.dataset.module)});
 document.querySelectorAll("input[type=range]").forEach(x=>x.addEventListener("input",updateMixer));
