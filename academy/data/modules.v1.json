@@ -1,0 +1,271 @@
+{
+  "schemaVersion": "1.0",
+  "project": "UAV-X Circuit Academy",
+  "purpose": "Game module interface catalogue; logical interfaces only, not a PCB pinout or electrical netlist.",
+  "modules": [
+    {
+      "id": "PWR-01",
+      "name": "4S battery input",
+      "category": "power",
+      "logicalInputs": [
+        "BAT+"
+      ],
+      "logicalOutputs": [
+        "BAT-"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "14.8 V nominal; 16.8 V full; XT30"
+    },
+    {
+      "id": "PWR-02",
+      "name": "Input protection",
+      "category": "power",
+      "logicalInputs": [
+        "BAT_RAW+"
+      ],
+      "logicalOutputs": [
+        "BAT_PROTECTED+"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "Fuse, reverse-polarity protection and transient clamp; exact physical pins TBD"
+    },
+    {
+      "id": "PWR-03",
+      "name": "DC/DC rails",
+      "category": "power",
+      "logicalInputs": [
+        "BAT_PROTECTED+"
+      ],
+      "logicalOutputs": [
+        "5V",
+        "3V3",
+        "GND"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "Buck/LDO conversion; rail budget TBD"
+    },
+    {
+      "id": "FC-01",
+      "name": "MCU core",
+      "category": "flight-controller",
+      "logicalInputs": [
+        "5V/3V3",
+        "GND"
+      ],
+      "logicalOutputs": [
+        "MCU logic and bus domain"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "STM32H743 candidate family; exact board pin map TBD"
+    },
+    {
+      "id": "FC-02",
+      "name": "Clock / reset / boot / SWD",
+      "category": "flight-controller",
+      "logicalInputs": [
+        "3V3",
+        "reset/boot straps"
+      ],
+      "logicalOutputs": [
+        "HSE/LSE",
+        "NRST",
+        "BOOT",
+        "SWDIO/SWCLK"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "Physical MCU pin assignment must match selected package"
+    },
+    {
+      "id": "FC-03",
+      "name": "Motor signal generation",
+      "category": "flight-controller",
+      "logicalInputs": [
+        "MCU timer/DMA resources"
+      ],
+      "logicalOutputs": [
+        "M1 signal",
+        "M2 signal",
+        "M3 signal",
+        "M4 signal"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "Four DShot/PWM channels; timer/DMA mapping TBD"
+    },
+    {
+      "id": "SNS-01",
+      "name": "Dual IMU",
+      "category": "sensors",
+      "logicalInputs": [
+        "SPI bus",
+        "3V3",
+        "GND"
+      ],
+      "logicalOutputs": [
+        "IMU data",
+        "DRDY/INT"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "ICM-42688-P + BMI088; exact bus topology TBD"
+    },
+    {
+      "id": "SNS-02",
+      "name": "Barometer",
+      "category": "sensors",
+      "logicalInputs": [
+        "I2C/SPI",
+        "3V3",
+        "GND"
+      ],
+      "logicalOutputs": [
+        "Pressure/temperature data"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "Part number TBD"
+    },
+    {
+      "id": "SNS-03",
+      "name": "Magnetometer",
+      "category": "sensors",
+      "logicalInputs": [
+        "I2C/SPI",
+        "3V3",
+        "GND"
+      ],
+      "logicalOutputs": [
+        "Magnetic field data"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "Part number TBD"
+    },
+    {
+      "id": "COM-01",
+      "name": "RC command receiver",
+      "category": "communication",
+      "logicalInputs": [
+        "Receiver link",
+        "power"
+      ],
+      "logicalOutputs": [
+        "RC command channels"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "Phone remote in game is an educational input abstraction"
+    },
+    {
+      "id": "COM-02",
+      "name": "Telemetry link",
+      "category": "communication",
+      "logicalInputs": [
+        "UART",
+        "power"
+      ],
+      "logicalOutputs": [
+        "Telemetry data"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "Radio/module selection TBD"
+    },
+    {
+      "id": "COM-03",
+      "name": "Expansion bus",
+      "category": "communication",
+      "logicalInputs": [
+        "CAN",
+        "UART",
+        "I2C"
+      ],
+      "logicalOutputs": [
+        "External expansion"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "Connector pinout and protection TBD"
+    },
+    {
+      "id": "MOT-01",
+      "name": "ESC interface",
+      "category": "propulsion",
+      "logicalInputs": [
+        "M1..M4 control",
+        "signal GND"
+      ],
+      "logicalOutputs": [
+        "ESC control inputs"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "Do not mix ESC battery supply with logic signal pins"
+    },
+    {
+      "id": "MOT-02",
+      "name": "Four-motor mapping",
+      "category": "propulsion",
+      "logicalInputs": [
+        "Roll",
+        "pitch",
+        "yaw",
+        "throttle command"
+      ],
+      "logicalOutputs": [
+        "M1..M4 mixer outputs"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "X-frame numbering must be explicitly shown and testable"
+    },
+    {
+      "id": "MOT-03",
+      "name": "Power distribution",
+      "category": "propulsion",
+      "logicalInputs": [
+        "4S battery input"
+      ],
+      "logicalOutputs": [
+        "ESC1..ESC4 battery branches"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "Copper/current/thermal calculations are later hardware phase"
+    },
+    {
+      "id": "VID-01",
+      "name": "HD camera",
+      "category": "video",
+      "logicalInputs": [
+        "Camera power"
+      ],
+      "logicalOutputs": [
+        "Digital video stream"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "1080P target; camera interface TBD"
+    },
+    {
+      "id": "VID-02",
+      "name": "Video transmitter",
+      "category": "video",
+      "logicalInputs": [
+        "Digital video",
+        "power"
+      ],
+      "logicalOutputs": [
+        "RF video link",
+        "antenna"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "Module and band/regulatory requirements TBD"
+    },
+    {
+      "id": "VID-03",
+      "name": "1 km link budget",
+      "category": "video",
+      "logicalInputs": [
+        "TX power",
+        "antenna",
+        "frequency",
+        "path"
+      ],
+      "logicalOutputs": [
+        "Link margin estimate"
+      ],
+      "physicalPinMapStatus": "not-verified",
+      "note": "Line-of-sight target; actual RF design and local compliance TBD"
+    }
+  ]
+}
