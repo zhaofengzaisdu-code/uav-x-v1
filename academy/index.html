@@ -10,7 +10,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 main{max-width:1160px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px}.panel{background:linear-gradient(155deg,#132b3d,#0d1d2b);border:1px solid #29485d;border-radius:14px;overflow:hidden;min-width:0}.stage{padding:13px 15px;background:linear-gradient(100deg,#12364b,#102536);border-bottom:1px solid #29485d}.stage h1{font-size:18px;margin:0 0 4px}.stage p{font-size:11px;color:#bfd2dc;margin:0}.progress{height:6px;background:#263f50;border-radius:9px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#40bce8,#64e0b5);transition:width .25s}.tabs{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--line);overflow:auto}.tabs button{white-space:nowrap;font-size:12px}.tabs button.active{background:#126b85;border-color:#55c8e7}.view{padding:12px}.intro{padding:11px;border:1px solid #31536a;background:#0d2030;border-radius:10px;color:#c3d5df;font-size:11px;margin-bottom:10px}.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.filters button{font-size:10px;padding:7px 9px}.filters .active{border-color:var(--green);color:var(--green)}.modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.module{background:#102638;border:1px solid #35566b;border-radius:10px;padding:9px;text-align:left;min-height:112px;display:flex;flex-direction:column;gap:4px;position:relative}.module.selected{border:2px solid var(--amber);padding:8px;background:#293244}.module.connected{border-color:#3d9a7b}.module .id{font-size:9px;color:var(--cyan);font-weight:800;letter-spacing:.4px}.module b{font-size:11px;line-height:1.25}.module small{font-size:9px;color:var(--muted)}.module .ports{margin-top:auto;font-size:8px;color:#9fc4d4;line-height:1.35}.module .tick{position:absolute;right:7px;top:6px;color:var(--green);font-size:14px}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.node{padding:10px;border:1px solid #35566b;border-radius:10px;background:#0c2030;min-height:90px;text-align:left}.node b{display:block;font-size:11px}.node small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.node.ready{border-color:#3d9a7b;background:#10352f}.node.pick{border-color:var(--amber)}.node .num{font-size:9px;color:var(--cyan)}.linklist{display:grid;gap:6px;margin-top:10px}.link{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:8px;background:#0b1c29;border:1px solid #28475a;font-size:10px}.link em{font-style:normal;color:var(--green)}.side .head,.head{padding:12px 14px;border-bottom:1px solid #29485d;font-weight:750;display:flex;justify-content:space-between}.sidebody{padding:12px;font-size:11px;color:#bdd0db}.status{padding:11px;border:1px solid #31536a;border-radius:10px;background:#0d2030;margin-bottom:9px}.status b{display:block}.status p{margin:4px 0 0;color:#a8bfcd;font-size:10px}.task{display:flex;gap:8px;align-items:flex-start;padding:8px;border:1px solid #2c4a5e;border-radius:9px;background:#0d2030;margin-bottom:6px}.task .dot{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:#1b394d;color:#aac7d5;font-size:10px;flex:none}.task.done{border-color:#347e68}.task.done .dot{background:#1b684f;color:#d7fff0}.task b{font-size:10px;display:block}.task small{font-size:9px;color:var(--muted);display:block;margin-top:2px}.remote{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stick{border:1px solid #31536a;border-radius:12px;padding:12px;background:#0b1d2b}.stick label{font-size:10px;color:var(--muted);display:block;margin-bottom:8px}.stick input{width:100%;accent-color:#61d5f4}.motorgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.motor{padding:10px;background:#0b1d2b;border:1px solid #31536a;border-radius:10px}.motor b{font-size:11px}.bar{height:9px;background:#253f50;border-radius:8px;overflow:hidden;margin:7px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#40bce8,#64e0b5);width:0}.motor small{color:var(--muted);font-size:9px}.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;transition:.2s;background:#183b50;border:1px solid #4d91aa;border-radius:10px;padding:10px 14px;z-index:20;max-width:90vw;font-size:11px;box-shadow:0 8px 25px #0008;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.toast.bad{background:#442633;border-color:#b45b70}.toast.good{background:#123c32;border-color:#49ac89}.hidden{display:none!important}.foot{font-size:9px;color:var(--muted);padding:9px 2px}
 @media(max-width:760px){main{display:flex;flex-direction:column;padding:7px;gap:8px}.modules{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebody{padding:9px}.remote{grid-template-columns:1fr}.stage h1{font-size:16px}.view{padding:9px}.module{min-height:106px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head>
+ .schematic-wrap{border:1px solid #35566b;border-radius:12px;background:#091a28;padding:10px;overflow:hidden}.schematic-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;padding:3px 2px 8px}.schematic-head span{font-size:9px;color:#9bb2c1}.system-svg{display:block;width:100%;height:auto;max-height:620px}.schematic-legend{display:flex;gap:16px;flex-wrap:wrap;color:#9bb2c1;font-size:9px;padding:8px 2px 2px}.schematic-legend i{display:inline-block;width:20px;height:2px;background:#78cce5;vertical-align:middle;margin-right:5px}.schematic-legend i.power{background:#64e0b5}</style></head>
 <body>
 <header><div class="brand">✣ UAV-X Circuit Academy<small>M1 · 18 MODULE SYSTEM ASSEMBLY</small></div><div class="actions"><button id="sound">🔊</button><button id="reset">重置</button></div></header>
 <main><section class="panel">
@@ -18,8 +18,42 @@ main{max-width:1160px;margin:auto;padding:12px;display:grid;grid-template-column
 <div class="tabs"><button class="active" data-tab="overview">① 系统总览</button><button data-tab="connect">② 模块连接</button><button data-tab="remote">③ 手机遥控</button></div>
 <section class="view" id="overview">
 <div class="intro"><b>先看完整产品：</b>电池提供能量，电源模块产生稳定电压，飞控读取传感器并接收遥控指令，再通过四路 ESC 信号控制四个电机；相机和图传构成独立的视频链路。当前游戏是系统架构与混控教学，不是飞行仿真。</div>
+<div class="schematic-wrap">
+<div class="schematic-head"><b>UAV-X 系统级连接总图</b><span>功能架构图 · M1 学习参考</span></div>
+<svg class="system-svg" viewBox="0 0 900 590" role="img" aria-label="UAV-X 四旋翼系统级功能连接图">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#78cce5" stroke-width="1.2"/></marker></defs>
+<g fill="none" stroke="#78cce5" stroke-width="2" marker-end="url(#arr)">
+<path d="M450 105 V145"/><path d="M450 220 V258"/><path d="M450 328 V365"/>
+<path d="M365 185 H210 V245"/><path d="M535 185 H690 V245"/>
+<path d="M365 292 H210 V365"/><path d="M535 292 H690 V365"/>
+<path d="M450 435 V480"/>
+</g>
+<g fill="#102b3d" stroke="#66c6e4" stroke-width="2">
+<rect x="335" y="24" width="230" height="80" rx="10"/>
+<rect x="335" y="145" width="230" height="75" rx="10"/>
+<rect x="335" y="258" width="230" height="70" rx="10"/>
+<rect x="80" y="245" width="260" height="80" rx="10"/>
+<rect x="560" y="245" width="260" height="80" rx="10"/>
+<rect x="80" y="365" width="260" height="70" rx="10"/>
+<rect x="560" y="365" width="260" height="70" rx="10"/>
+<rect x="335" y="365" width="230" height="70" rx="10"/>
+<rect x="335" y="480" width="230" height="80" rx="10"/>
+</g>
+<g fill="#eaf4f8" font-family="system-ui,sans-serif" text-anchor="middle">
+<text x="450" y="53" font-size="17" font-weight="700">4S LiPo 电池 · XT30</text><text x="450" y="78" fill="#9fc5d6" font-size="12">PWR-01 · 14.8V 标称 / 16.8V 满电</text>
+<text x="450" y="174" font-size="17" font-weight="700">输入保护 + 电源变换</text><text x="450" y="197" fill="#9fc5d6" font-size="12">PWR-02 / PWR-03 · 5V / 3V3</text>
+<text x="450" y="286" font-size="17" font-weight="700">飞控 MCU · STM32H743 候选</text><text x="450" y="309" fill="#9fc5d6" font-size="12">FC-01 / FC-02 · 控制、时钟、调试</text>
+<text x="210" y="276" font-size="17" font-weight="700">传感器</text><text x="210" y="300" fill="#9fc5d6" font-size="12">SNS-01 双 IMU · SNS-02 气压计</text><text x="210" y="316" fill="#9fc5d6" font-size="11">SNS-03 磁力计</text>
+<text x="690" y="276" font-size="17" font-weight="700">通信与遥控</text><text x="690" y="300" fill="#9fc5d6" font-size="12">COM-01 接收 · COM-02 遥测</text><text x="690" y="316" fill="#9fc5d6" font-size="11">COM-03 CAN / UART / I²C</text>
+<text x="210" y="394" font-size="17" font-weight="700">高清摄像与图传</text><text x="210" y="418" fill="#9fc5d6" font-size="12">VID-01 摄像头 · VID-02 图传 · VID-03 链路</text>
+<text x="690" y="394" font-size="17" font-weight="700">电机与 ESC</text><text x="690" y="418" fill="#9fc5d6" font-size="12">MOT-01 接口 · MOT-02 映射</text>
+<text x="450" y="394" font-size="17" font-weight="700">四路电机信号</text><text x="450" y="418" fill="#9fc5d6" font-size="12">FC-03 · DShot / PWM × 4</text>
+<text x="450" y="510" font-size="17" font-weight="700">四旋翼 X 架构</text><text x="450" y="535" fill="#9fc5d6" font-size="12">4 个电机 · 电池动力分配 MOT-03</text>
+</g></svg>
+<div class="schematic-legend"><span><i class="wire"></i>系统级信号 / 能量关系</span><span><i class="power"></i>供电链</span></div>
+</div>
+<div class="foot"><b>重要说明：</b>这是一张系统级功能连接图，不是器件级电气原理图。当前仓库尚无完成并验证的 KiCad 器件级原理图，不能把这张图冒充真实电路。M2 将逐个替换为 KiCad 导出的真实原理图图片，包含元件符号、引脚编号和实际网络连接。</div>
 <div class="board" id="overviewNodes"></div>
-<div class="foot">系统总览是学习用功能架构。模块间的逻辑接口不等于已冻结的 PCB 引脚或网表。</div>
 </section>
 <section class="view hidden" id="connect">
 <div class="intro" id="connectHint">连接规则：先选择一个模块，再选择它应连接的下游模块。游戏会检查逻辑接口兼容性；每条正确连接都会保留在系统图中。建议从电池和供电链开始。</div>
