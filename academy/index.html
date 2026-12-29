@@ -6,173 +6,94 @@
 <style>
 :root{color-scheme:dark;--bg:#091521;--panel:#112536;--panel2:#18364b;--line:#31536a;--text:#eaf4f8;--muted:#9bb2c1;--cyan:#61d5f4;--green:#64e0b5;--amber:#f3c46b;--red:#ff8290}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1c4056,var(--bg) 62%);color:var(--text);font:14px/1.45 system-ui,-apple-system,sans-serif}
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#091521ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.brand{font-weight:800;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500}.actions{display:flex;gap:6px}button{font:inherit;color:inherit;background:#1a384d;border:1px solid #3b6077;border-radius:9px;padding:8px 11px;cursor:pointer}button:active{transform:scale(.98)}button.primary{background:#126b85;border-color:#55c8e7}button:disabled{opacity:.4;cursor:not-allowed}
-main{max-width:1120px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px}.panel{background:linear-gradient(155deg,#132b3d,#0d1d2b);border:1px solid #29485d;border-radius:14px;overflow:hidden;min-width:0}.head{padding:12px 14px;border-bottom:1px solid #29485d;display:flex;justify-content:space-between;align-items:center;font-weight:750}.muted{color:var(--muted);font-size:10px}.stage{padding:12px 14px;background:linear-gradient(100deg,#12364b,#102536);border-bottom:1px solid #29485d}.stage h1{font-size:17px;margin:0 0 4px}.stage p{font-size:11px;color:#bfd2dc;margin:0}.progress{height:6px;background:#263f50;border-radius:9px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#40bce8,#64e0b5);transition:width .25s}.work{padding:10px}.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.toolbar button{font-size:11px;padding:7px 9px}.canvas-scroll{overflow:auto;border:1px solid #315168;border-radius:10px;background-color:#0a1926;background-image:linear-gradient(#24425755 1px,transparent 1px),linear-gradient(90deg,#24425755 1px,transparent 1px);background-size:20px 20px;max-height:72svh;touch-action:pan-x pan-y}.schematic{display:block;width:100%;min-width:340px;height:auto;touch-action:pan-x pan-y}.part{cursor:grab}.part:active{cursor:grabbing}.partbox{fill:#142f43;stroke:#4c7188;stroke-width:1.4}.part.selected .partbox{stroke:#6ddcf7;stroke-width:2.5}.ref{fill:#e8f5fb;font-size:12px;font-weight:800}.value{fill:#a9c2d1;font-size:9px}.sym{stroke:#d6e8f1;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.pin{fill:#0b1a27;stroke:#8cb4c9;stroke-width:2;cursor:pointer}.pin:hover{fill:#2a718b;stroke:#b9f1ff}.pin.selected{fill:#f5c66d;stroke:#fff1c9;stroke-width:3}.pinlabel{fill:#b9cfdb;font-size:8px;pointer-events:none}.wire{fill:none;stroke:#58cfa9;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.junction{fill:#8bf0ce;stroke:#0c2b2c;stroke-width:1.5}.netlabel{fill:#8de8ca;font-size:9px;font-weight:700}.tasklist{display:grid;gap:7px;padding:10px}.task{display:flex;gap:8px;align-items:flex-start;padding:9px;border:1px solid #2c4a5e;border-radius:9px;background:#0d2030}.task .dot{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:#1b394d;color:#aac7d5;font-size:10px;flex:none}.task.done{border-color:#347e68}.task.done .dot{background:#1b684f;color:#d7fff0}.task b{font-size:11px;display:block}.task small{font-size:9px;color:var(--muted);display:block;margin-top:2px}.sidebody{padding:12px;font-size:11px;color:#bdd0db}.status{padding:11px;border:1px solid #31536a;border-radius:10px;background:#0d2030;margin-bottom:10px}.status b{display:block}.status p{margin:4px 0 0;color:#a8bfcd;font-size:10px}.legend{display:flex;gap:12px;flex-wrap:wrap;padding:0 10px 10px;color:#a9c0cd;font-size:9px}.legend span{display:flex;align-items:center;gap:5px}.swatch{width:9px;height:9px;border-radius:50%;background:#8cb4c9}.swatch.green{background:#64e0b5}.swatch.amber{background:#f3c46b}.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;transition:.2s;background:#183b50;border:1px solid #4d91aa;border-radius:10px;padding:10px 14px;z-index:20;max-width:90vw;font-size:11px;box-shadow:0 8px 25px #0008;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.toast.bad{background:#442633;border-color:#b45b70}.toast.good{background:#123c32;border-color:#49ac89}
-@media(max-width:760px){main{display:flex;flex-direction:column;padding:7px;gap:8px}.side{order:2}.canvas-scroll{max-height:none;height:64svh}.schematic{min-width:340px}.stage h1{font-size:15px}.sidebody{padding:9px}.sidebody .status{margin-bottom:7px}.toolbar button{flex:1}.head{padding:10px 12px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-
-.overview{padding:14px;border-bottom:1px solid #c7c7c7;background:#f5f5f2;color:#171717}
-.overviewtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.overview h2{font-size:14px;margin:0;color:#171717}.tag{font-size:9px;color:#333;border:1px solid #888;border-radius:2px;padding:3px 7px;white-space:nowrap}
-.overview p{font-size:10px;color:#333;margin:7px 0 9px}
-.refscroll{overflow-x:auto;border:1px solid #999;border-radius:2px;background:#fff}
-.refsvg{display:block;width:100%;min-width:650px;height:auto}
-.refsvg text{font-family:Arial,Helvetica,sans-serif}.refsvg .wire{stroke:#171717;stroke-width:2;fill:none;stroke-linecap:square}.refsvg .sym{stroke:#171717;stroke-width:2;fill:none;stroke-linecap:square;stroke-linejoin:miter}.refsvg .node{fill:#171717}.refsvg .lab{fill:#111;font-size:13px;font-weight:600}.refsvg .sub{fill:#333;font-size:11px}.refsvg .net{fill:#111;font-size:11px;font-weight:600}
-.netkey{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.netkey span{font-size:9px;color:#222;background:#fff;border:1px solid #aaa;border-radius:2px;padding:4px 6px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#091521ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.brand{font-weight:800}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500}.actions{display:flex;gap:6px;align-items:center}button{font:inherit;color:inherit;background:#1a384d;border:1px solid #3b6077;border-radius:9px;padding:9px 11px;cursor:pointer}button:active{transform:scale(.98)}button.primary{background:#126b85;border-color:#55c8e7}button:disabled{opacity:.4;cursor:not-allowed}
+main{max-width:1160px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px}.panel{background:linear-gradient(155deg,#132b3d,#0d1d2b);border:1px solid #29485d;border-radius:14px;overflow:hidden;min-width:0}.stage{padding:13px 15px;background:linear-gradient(100deg,#12364b,#102536);border-bottom:1px solid #29485d}.stage h1{font-size:18px;margin:0 0 4px}.stage p{font-size:11px;color:#bfd2dc;margin:0}.progress{height:6px;background:#263f50;border-radius:9px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#40bce8,#64e0b5);transition:width .25s}.tabs{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--line);overflow:auto}.tabs button{white-space:nowrap;font-size:12px}.tabs button.active{background:#126b85;border-color:#55c8e7}.view{padding:12px}.intro{padding:11px;border:1px solid #31536a;background:#0d2030;border-radius:10px;color:#c3d5df;font-size:11px;margin-bottom:10px}.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.filters button{font-size:10px;padding:7px 9px}.filters .active{border-color:var(--green);color:var(--green)}.modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.module{background:#102638;border:1px solid #35566b;border-radius:10px;padding:9px;text-align:left;min-height:112px;display:flex;flex-direction:column;gap:4px;position:relative}.module.selected{border:2px solid var(--amber);padding:8px;background:#293244}.module.connected{border-color:#3d9a7b}.module .id{font-size:9px;color:var(--cyan);font-weight:800;letter-spacing:.4px}.module b{font-size:11px;line-height:1.25}.module small{font-size:9px;color:var(--muted)}.module .ports{margin-top:auto;font-size:8px;color:#9fc4d4;line-height:1.35}.module .tick{position:absolute;right:7px;top:6px;color:var(--green);font-size:14px}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.node{padding:10px;border:1px solid #35566b;border-radius:10px;background:#0c2030;min-height:90px;text-align:left}.node b{display:block;font-size:11px}.node small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.node.ready{border-color:#3d9a7b;background:#10352f}.node.pick{border-color:var(--amber)}.node .num{font-size:9px;color:var(--cyan)}.linklist{display:grid;gap:6px;margin-top:10px}.link{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:8px;background:#0b1c29;border:1px solid #28475a;font-size:10px}.link em{font-style:normal;color:var(--green)}.side .head,.head{padding:12px 14px;border-bottom:1px solid #29485d;font-weight:750;display:flex;justify-content:space-between}.sidebody{padding:12px;font-size:11px;color:#bdd0db}.status{padding:11px;border:1px solid #31536a;border-radius:10px;background:#0d2030;margin-bottom:9px}.status b{display:block}.status p{margin:4px 0 0;color:#a8bfcd;font-size:10px}.task{display:flex;gap:8px;align-items:flex-start;padding:8px;border:1px solid #2c4a5e;border-radius:9px;background:#0d2030;margin-bottom:6px}.task .dot{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:#1b394d;color:#aac7d5;font-size:10px;flex:none}.task.done{border-color:#347e68}.task.done .dot{background:#1b684f;color:#d7fff0}.task b{font-size:10px;display:block}.task small{font-size:9px;color:var(--muted);display:block;margin-top:2px}.remote{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stick{border:1px solid #31536a;border-radius:12px;padding:12px;background:#0b1d2b}.stick label{font-size:10px;color:var(--muted);display:block;margin-bottom:8px}.stick input{width:100%;accent-color:#61d5f4}.motorgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.motor{padding:10px;background:#0b1d2b;border:1px solid #31536a;border-radius:10px}.motor b{font-size:11px}.bar{height:9px;background:#253f50;border-radius:8px;overflow:hidden;margin:7px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#40bce8,#64e0b5);width:0}.motor small{color:var(--muted);font-size:9px}.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;transition:.2s;background:#183b50;border:1px solid #4d91aa;border-radius:10px;padding:10px 14px;z-index:20;max-width:90vw;font-size:11px;box-shadow:0 8px 25px #0008;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.toast.bad{background:#442633;border-color:#b45b70}.toast.good{background:#123c32;border-color:#49ac89}.hidden{display:none!important}.foot{font-size:9px;color:var(--muted);padding:9px 2px}
+@media(max-width:760px){main{display:flex;flex-direction:column;padding:7px;gap:8px}.modules{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebody{padding:9px}.remote{grid-template-columns:1fr}.stage h1{font-size:16px}.view{padding:9px}.module{min-height:106px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body>
-<header><div class="brand">✣ UAV-X Circuit Academy<small>M1 · REAL CIRCUIT WORKBENCH</small></div><div class="actions"><button id="sound">🔊 音效</button><button id="reset">重置</button><button class="primary" id="save">保存</button></div></header>
-<main>
-<section class="panel">
- <div class="stage"><h1>M1-01 · 4S 电池输入保护级</h1><p>把真实元器件的实际电气引脚连接成电路。先完成网络连接，再检查电路拓扑。参数暂定，不作为投板校核结论。</p><div class="progress"><i id="bar"></i></div></div>
- <section class="overview">
-  <div class="overviewtop"><h2>M1-01 · 4S 电池输入保护级原理图</h2><span class="tag">工程符号视图 · Rev A</span></div>
-  <p>主路径：J1 → F1 → Q1 → J2。D1 跨接保险丝后输入与 GND；ZD1 限制 Q1 栅源电压；R1 将栅极下拉；C1/C2 为输出滤波。Q1 采用 P-MOS 反接保护方向：D 接输入，S 接输出。</p>
-  <div class="refscroll">
-   <svg class="refsvg" viewBox="0 0 1000 520" role="img" aria-label="M1-01输入保护电路工程原理图">
-    <g class="wire">
-     <path d="M90 130H165 M225 130H490V285H465 M465 205V75H910V130"/>
-     <path d="M310 130V205 M310 285V390H115V365 M115 365H910 M910 130V365"/>
-     <path d="M415 245H365V315 M365 365V390H115"/>
-     <path d="M465 75H415V155 M415 215V245"/>
-     <path d="M680 130V205 M680 245V390 M790 130V205 M790 245V390"/>
-    </g>
-    <g class="sym">
-     <!-- J1 two-pin connector -->
-     <rect x="45" y="108" width="45" height="44"/><circle cx="67" cy="130" r="5"/><path d="M45 365H90"/>
-     <!-- IEC fuse -->
-     <rect x="165" y="118" width="60" height="24"/><path d="M175 130H215"/>
-     <!-- Bidirectional TVS: opposed avalanche diode marks -->
-     <path d="M295 205H325 M295 285H325 M295 205L310 225L325 205 M295 285L310 265L325 285 M295 222L302 216 M318 274L325 268"/>
-     <!-- P-channel MOSFET: D input bottom, S output top, G left -->
-     <path d="M465 205V225 M465 265V285 M465 225V265 M440 230V260 M415 245H440 M465 205L455 215 M465 205L475 215"/>
-     <!-- Zener from source to gate -->
-     <path d="M400 155H430 M400 215H430 M400 155L430 175L400 195 M400 195L430 215 M395 150L401 144 M429 209L435 215"/>
-     <!-- IEC resistor -->
-     <path d="M365 315V325 M365 355V365"/><rect x="353" y="325" width="24" height="30"/>
-     <!-- C1 non-polarized capacitor -->
-     <path d="M668 205H692 M668 245H692 M680 205V245"/>
-     <!-- C2 polarized capacitor -->
-     <path d="M778 205H802 M778 245H802 M790 205V245 M800 205Q817 225 800 245"/>
-     <!-- J2 connector -->
-     <rect x="910" y="108" width="45" height="44"/><circle cx="932" cy="130" r="5"/><path d="M910 365H955"/>
-     <!-- ground -->
-     <path d="M115 390V402 M97 402H133 M103 408H127 M109 414H121"/>
-    </g>
-    <g class="node"><circle cx="310" cy="130" r="4"/><circle cx="465" cy="130" r="4"/><circle cx="680" cy="130" r="4"/><circle cx="790" cy="130" r="4"/><circle cx="365" cy="245" r="4"/><circle cx="680" cy="390" r="4"/><circle cx="790" cy="390" r="4"/></g>
-    <g class="lab">
-     <text x="67" y="88" text-anchor="middle">J1</text><text x="195" y="92" text-anchor="middle">F1</text>
-     <text x="310" y="185" text-anchor="middle">D1 · SMBJ18CA*</text>
-     <text x="510" y="245">Q1 · ZXMP6A17GTA*</text>
-     <text x="390" y="142" text-anchor="end">ZD1 · 12V*</text>
-     <text x="395" y="320">R1 · 100kΩ*</text>
-     <text x="680" y="180" text-anchor="middle">C1</text><text x="680" y="270" text-anchor="middle">100nF / 50V*</text>
-     <text x="790" y="180" text-anchor="middle">C2</text><text x="790" y="270" text-anchor="middle">47µF / 50V*</text><text x="774" y="225" font-size="16" font-weight="700">+</text>
-     <text x="932" y="88" text-anchor="middle">J2</text>
-    </g>
-    <g class="sub">
-     <text x="67" y="165" text-anchor="middle">1 BAT+</text><text x="67" y="350" text-anchor="middle">2 GND</text>
-     <text x="195" y="165" text-anchor="middle">3.15A*</text>
-     <text x="465" y="195" text-anchor="middle">S · pin 1</text><text x="465" y="310" text-anchor="middle">D · pin 2</text><text x="432" y="238" text-anchor="end">G · pin 3</text>
-     <text x="932" y="165" text-anchor="middle">1 VIN</text><text x="932" y="350" text-anchor="middle">2 GND</text>
-     <text x="245" y="115">BAT_FUSED</text><text x="720" y="62" text-anchor="middle">PROTECTED_BAT</text><text x="850" y="420">GND</text>
-     <text x="30" y="465">Q1 封装顶视图：1=S，2=D，3=G，4=散热片 D（与 2 同网）。原理图电气端子为 G、S、D。</text>
-     <text x="30" y="485">Q1：D 接 BAT_FUSED，S 接 PROTECTED_BAT；ZD1 阴极接 S、阳极接 G；R1 从 G 接 GND。</text>
-     <text x="30" y="505">* 参数均为候选值；TVS/保险丝配合、MOS 热设计、瞬态裕量及 ERC 尚未完成，不可直接投板。</text>
-    </g>
-   </svg>
-  </div>
-  <p>五组接线任务按三个电气端子设置；Q1 封装散热焊盘 D 与 D 引脚同网。C1 为非极性电容符号，C2 为带极性标记的候选铝电解电容。</p>
- </section>
- <div class="head"><span>原理图工作区</span><span class="muted">SHEET 01 · INPUT PROTECTION</span></div>
- <div class="work">
-  <div class="toolbar"><button id="hint">✦ 下一步提示</button><button id="undo">↶ 撤销</button><button id="clear">清除连线</button><button class="primary" id="check">✓ 检查电路</button></div>
-  <div class="canvas-scroll"><svg id="schematic" class="schematic" viewBox="0 0 360 720" role="img" aria-label="可交互电路原理图"></svg></div>
- </div>
- <div class="legend"><span><i class="swatch"></i> 未连接引脚</span><span><i class="swatch green"></i> 已连接网络</span><span><i class="swatch amber"></i> 当前选中引脚</span></div>
+<header><div class="brand">✣ UAV-X Circuit Academy<small>M1 · 18 MODULE SYSTEM ASSEMBLY</small></div><div class="actions"><button id="sound">🔊</button><button id="reset">重置</button></div></header>
+<main><section class="panel">
+<div class="stage"><h1>M1 · 组合一架可遥控的四旋翼</h1><p>先认识完整系统，再连接18个功能模块。完成后解锁手机遥控器，观察四个电机的混控输出。</p><div class="progress"><i id="progress"></i></div></div>
+<div class="tabs"><button class="active" data-tab="overview">① 系统总览</button><button data-tab="connect">② 模块连接</button><button data-tab="remote">③ 手机遥控</button></div>
+<section class="view" id="overview">
+<div class="intro"><b>先看完整产品：</b>电池提供能量，电源模块产生稳定电压，飞控读取传感器并接收遥控指令，再通过四路 ESC 信号控制四个电机；相机和图传构成独立的视频链路。当前游戏是系统架构与混控教学，不是飞行仿真。</div>
+<div class="board" id="overviewNodes"></div>
+<div class="foot">系统总览是学习用功能架构。模块间的逻辑接口不等于已冻结的 PCB 引脚或网表。</div>
 </section>
-<aside class="panel side">
- <div class="head">任务与电路信息 <span class="muted">GUIDED BUILD</span></div>
- <div class="tasklist" id="tasks"></div>
- <div class="sidebody">
-  <div class="status"><b id="stateTitle">等待连接</b><p id="stateText">点击一个器件引脚，再点击另一个引脚建立连接。多个引脚可以加入同一个网络，形成真实分支。</p></div>
-  <div class="status"><b>本关元器件</b><p>J1 电池接口 · F1 保险丝 · D1 双向 TVS · Q1 P-MOS（SOT-223；1=S、2=D、3=G、4=散热片D）· R1 栅极电阻 · ZD1 栅源钳位 · C1/C2 输出电容 · J2 后级 Buck 接口。</p></div>
-  <div class="status"><b>工程状态</b><p>4S LiPo：14.8V 标称 / 16.8V 满电；2A 持续 / 3A 峰值；Buck 输入耐压目标 36V。器件型号与参数均为候选，后续校核。</p></div>
-  <div class="status"><b>操作说明</b><p>点击引脚 A，再点击引脚 B。要建立分支时，点击已连接网络上的任意引脚，再点击新引脚。拖动元器件可以调整布局。</p></div>
- </div>
-</aside>
-</main><div class="toast" id="toast"></div>
+<section class="view hidden" id="connect">
+<div class="intro" id="connectHint">连接规则：先选择一个模块，再选择它应连接的下游模块。游戏会检查逻辑接口兼容性；每条正确连接都会保留在系统图中。建议从电池和供电链开始。</div>
+<div class="filters" id="filters"></div>
+<div class="modules" id="moduleTray"></div>
+<div class="head" style="margin:12px -12px 8px;padding:10px 12px">已建立的系统连接 <span id="edgeCount" class="muted">0 / 17</span></div>
+<div class="linklist" id="links"></div>
+</section>
+<section class="view hidden" id="remote">
+<div class="intro" id="remoteLock">完成18个模块的17条系统连接后，手机遥控器将解锁。</div>
+<div id="remoteBody" class="hidden">
+<div class="remote">
+<div class="stick"><label>油门 / THROTTLE <output id="thOut">50%</output></label><input id="throttle" type="range" min="0" max="100" value="50"></div>
+<div class="stick"><label>横滚 / ROLL <output id="rollOut">0</output></label><input id="roll" type="range" min="-100" max="100" value="0"></div>
+<div class="stick"><label>俯仰 / PITCH <output id="pitchOut">0</output></label><input id="pitch" type="range" min="-100" max="100" value="0"></div>
+<div class="stick"><label>偏航 / YAW <output id="yawOut">0</output></label><input id="yaw" type="range" min="-100" max="100" value="0"></div>
+</div>
+<h3 style="font-size:13px;margin:14px 0 8px">四路电机混控输出</h3><div class="motorgrid" id="motors"></div>
+<div class="foot">教育演示：采用归一化 X 架构混控关系，输出经限幅至 0–100%。不模拟姿态动力学、PID、真实 PX4 时序或飞行稳定性。电机编号/旋向在实物设计阶段还需按最终机架与 PX4 参数确认。</div>
+</div></section>
+</section>
+<aside class="panel side"><div class="head">学习进度 <span class="muted">M1-01</span></div><div class="sidebody">
+<div class="status"><b id="stateTitle">认识系统</b><p id="stateText">先查看系统总览，再进入模块连接。</p></div>
+<div id="tasks"></div>
+<div class="status"><b>本关目标</b><p>18个模块、17条正确逻辑连接；供电链正确组合；解锁手机遥控并观察四路电机输出。</p></div>
+<div class="status"><b>真实电路原则</b><p>模块逻辑端口是教学抽象。具体器件型号、封装、物理引脚和原理图必须在 M2 使用经过核对的 KiCad 原始资料，不会用虚构引脚冒充。</p></div>
+<button class="primary" id="hint" style="width:100%">✦ 给我一个提示</button>
+</div></aside></main><div class="toast" id="toast"></div>
 <script>
-const parts=[
-{id:"J1",name:"BATTERY INPUT",value:"2-pin connector",x:72,y:72,kind:"connector",pins:[["1","BAT+" ,"left"],["2","GND","left"]]},
-{id:"F1",name:"FUSE",value:"3.15A · candidate",x:250,y:72,kind:"fuse",pins:[["1","IN","left"],["2","OUT","right"]]},
-{id:"D1",name:"TVS",value:"SMBJ18CA · candidate",x:72,y:210,kind:"tvs",pins:[["1","T1","left"],["2","T2","right"]]},
-{id:"Q1",name:"P-MOSFET",value:"ZXMP6A17G · SOT-223",x:250,y:210,kind:"mos",pins:[["1","S","right"],["2","D","right"],["3","G","left"],["4","D TAB","right"]]},
-{id:"R1",name:"GATE PULL-DOWN",value:"100kΩ · candidate",x:72,y:350,kind:"res",pins:[["1","1","left"],["2","2","right"]]},
-{id:"ZD1",name:"GATE CLAMP",value:"12V Zener · candidate",x:250,y:350,kind:"zener",pins:[["1","K","left"],["2","A","right"]]},
-{id:"C1",name:"HF BYPASS",value:"100nF / 50V",x:72,y:500,kind:"cap",pins:[["1","+","left"],["2","−","right"]]},
-{id:"C2",name:"BULK CAP",value:"47µF / 50V",x:250,y:500,kind:"cap",pins:[["1","+","left"],["2","−","right"]]},
-{id:"J2",name:"BUCK INPUT",value:"2-pin connector",x:160,y:650,kind:"connector",pins:[["1","VIN","left"],["2","GND","right"]]}
+const modules=[
+{id:"PWR-01",name:"4S 电池输入",cat:"电源",in:["电池接口"],out:["BAT_RAW+"],desc:"XT30 · 14.8V 标称 / 16.8V 满电"},
+{id:"PWR-02",name:"输入保护",cat:"电源",in:["BAT_RAW+"],out:["BAT_PROTECTED+"],desc:"保险丝、反接保护、瞬态抑制"},
+{id:"PWR-03",name:"DC/DC 电源轨",cat:"电源",in:["BAT_PROTECTED+"],out:["5V","3V3"],desc:"Buck / LDO 稳压与公共地"},
+{id:"FC-01",name:"MCU 核心",cat:"飞控",in:["5V","3V3"],out:["控制逻辑","SPI","I2C","UART"],desc:"STM32H743 候选平台"},
+{id:"FC-02",name:"时钟 / 复位 / 调试",cat:"飞控",in:["3V3","控制逻辑"],out:["MCU 时钟","NRST","SWD"],desc:"时钟、启动配置与 SWD"},
+{id:"FC-03",name:"四路电机信号",cat:"飞控",in:["控制逻辑"],out:["M1信号","M2信号","M3信号","M4信号"],desc:"四路 DShot / PWM"},
+{id:"SNS-01",name:"双 IMU",cat:"传感器",in:["SPI","3V3"],out:["IMU数据"],desc:"ICM-42688-P + BMI088"},
+{id:"SNS-02",name:"气压计",cat:"传感器",in:["I2C","3V3"],out:["气压数据"],desc:"型号待冻结"},
+{id:"SNS-03",name:"磁力计",cat:"传感器",in:["I2C","3V3"],out:["磁场数据"],desc:"型号待冻结"},
+{id:"COM-01",name:"遥控接收",cat:"通信",in:["5V","UART"],out:["遥控指令"],desc:"游戏内手机遥控输入抽象"},
+{id:"COM-02",name:"遥测链路",cat:"通信",in:["UART","5V"],out:["遥测数据"],desc:"无线遥测模块接口"},
+{id:"COM-03",name:"扩展总线",cat:"通信",in:["CAN","UART","I2C","5V","3V3"],out:["外部扩展"],desc:"CAN / UART / I²C"},
+{id:"MOT-01",name:"ESC 信号接口",cat:"动力",in:["M1信号","M2信号","M3信号","M4信号"],out:["ESC1控制","ESC2控制","ESC3控制","ESC4控制"],desc:"控制信号与电源分开"},
+{id:"MOT-02",name:"四电机映射",cat:"动力",in:["ESC1控制","ESC2控制","ESC3控制","ESC4控制"],out:["电机1","电机2","电机3","电机4"],desc:"X 架构电机编号与混控"},
+{id:"MOT-03",name:"动力分配",cat:"动力",in:["BAT_PROTECTED+"],out:["ESC电源"],desc:"电池至四路 ESC 的大电流路径"},
+{id:"VID-01",name:"1080P 摄像头",cat:"视频",in:["5V"],out:["数字视频"],desc:"高清摄像与视频数据"},
+{id:"VID-02",name:"数字图传",cat:"视频",in:["数字视频","5V"],out:["无线视频"],desc:"视频发射与天线"},
+{id:"VID-03",name:"1km 链路预算",cat:"视频",in:["无线视频"],out:["链路评估"],desc:"视距、天线与链路余量"}
 ];
-const expected=[
-{label:"电池正极输入",pins:["J1.1","F1.1"]},
-{label:"保险丝后电源节点",pins:["F1.2","D1.1","Q1.2","Q1.4"]},
-{label:"受保护电源输出",pins:["Q1.1","C1.1","C2.1","J2.1","ZD1.1"]},
-{label:"公共地网络",pins:["J1.2","D1.2","R1.2","C1.2","C2.2","J2.2"]},
-{label:"MOSFET 栅极控制",pins:["Q1.3","R1.1","ZD1.2"]}
+const edges=[
+["PWR-01","PWR-02","电池原始输入"],["PWR-02","PWR-03","受保护电源"],["PWR-03","FC-01","逻辑电源"],["FC-01","FC-02","MCU 控制与时钟复位"],["FC-01","FC-03","四路定时器输出"],["FC-01","SNS-01","SPI / IMU 数据"],["FC-01","SNS-02","I²C / 气压数据"],["FC-01","SNS-03","I²C / 磁场数据"],["PWR-03","COM-01","接收机供电"],["FC-01","COM-01","遥控 UART"],["FC-01","COM-02","遥测 UART"],["FC-01","COM-03","扩展总线"],["FC-03","MOT-01","四路 ESC 控制信号"],["MOT-01","MOT-02","ESC 与电机映射"],["PWR-02","MOT-03","电池动力母线"],["PWR-03","VID-01","摄像头供电"],["VID-01","VID-02","视频数据与图传链路"],["VID-02","VID-03","无线链路预算"]
 ];
-let nets=[],selected=null,history=[],soundOn=true,done=false,drag=null;
-const svg=document.getElementById("schematic"),toastEl=document.getElementById("toast");
-const pinId=(p,i)=>p.id+"."+p.pins[i][0];
-function snapshot(){history.push(JSON.stringify({nets,parts:parts.map(p=>({id:p.id,x:p.x,y:p.y}))}));if(history.length>40)history.shift()}
-function beep(kind){if(!soundOn)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=beep.ctx||(beep.ctx=new A());if(c.state==="suspended")c.resume();const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.connect(g);g.connect(c.destination);o.frequency.value=kind==="bad"?190:kind==="good"?780:560;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.17);o.start(t);o.stop(t+.18)}catch(e){}}
-function toast(s,k=""){toastEl.textContent=s;toastEl.className="toast show "+k;clearTimeout(toast.timer);toast.timer=setTimeout(()=>toastEl.className="toast",2100)}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function findPin(id){for(const p of parts){const i=p.pins.findIndex(x=>p.id+"."+x[0]===id);if(i>=0)return {p,i}}return null}
-function pinXY(p,i){if(p.id==="Q1"){const pos=[{x:47,y:-14},{x:47,y:8},{x:-47,y:0},{x:47,y:26}][i];return {x:p.x+pos.x,y:p.y+pos.y}}const side=p.pins[i][2];return {x:p.x+(side==="left"?-47:side==="top"?0:47),y:p.y+(side==="top"?-34:(i===0?-9:9))}}
-function netFor(id){return nets.find(n=>n.pins.includes(id))}
-function mergePins(a,b){if(a===b)return false;let na=netFor(a),nb=netFor(b);if(na&&nb&&na===nb)return false;snapshot();if(na&&nb){na.pins=[...new Set([...na.pins,...nb.pins])];nets=nets.filter(n=>n!==nb)}else if(na)na.pins.push(b);else if(nb)nb.pins.push(a);else nets.push({id:"N"+(nets.length+1),pins:[a,b]});return true}
-function drawSymbol(p){
-const x=p.x,y=p.y;let s="";
-if(p.kind==="connector")s='<path class="sym" d="M-22 -16V16 M-22 -9H-8 M-22 9H-8"/><rect class="sym" x="-8" y="-22" width="25" height="44" rx="3"/><circle class="sym" cx="4" cy="-9" r="3"/><circle class="sym" cx="4" cy="9" r="3"/>';
-if(p.kind==="fuse")s='<path class="sym" d="M-47 0H-22 M22 0H47"/><rect class="sym" x="-22" y="-10" width="44" height="20" rx="4"/><path class="sym" d="M-13 0H13"/>';
-if(p.kind==="tvs")s='<path class="sym" d="M-47 0H-17 M17 0H47"/><rect class="sym" x="-17" y="-14" width="34" height="28" rx="3"/><text x="0" y="4" fill="#d6e8f1" font-size="10" text-anchor="middle">TVS</text>';
-if(p.kind==="mos")s='<rect class="sym" x="-18" y="-22" width="36" height="44" rx="2"/><path class="sym" d="M-47 0H-18 M-10 -15V15 M18 -14H47 M18 8H47 M18 26H47 M18 -14V26 M-18 0H-10 "/><text x="-27" y="-7" fill="#d6e8f1" font-size="8">G</text><text x="24" y="-20" fill="#d6e8f1" font-size="8">S</text><text x="24" y="29" fill="#d6e8f1" font-size="8">D</text>';
-if(p.kind==="res")s='<path class="sym" d="M-47 0H-20 M20 0H47"/><path class="sym" d="M-20 0L-14 -9L-6 9L2 -9L10 9L20 0"/>';
-if(p.kind==="zener")s='<path class="sym" d="M-47 0H-17 M17 0H47"/><path class="sym" d="M-17 -14L17 0L-17 14Z M17 -14V14 M12 -14L17 -9 M17 9L22 14"/>';
-if(p.kind==="cap")s='<path class="sym" d="M-47 0H-7 M7 0H47 M-7 -16V16 M7 -16V16"/>';
-return s;
-}
-function render(){
-let wires="";
-for(const n of nets){const pts=n.pins.map(id=>{const f=findPin(id);return f?pinXY(f.p,f.i):null}).filter(Boolean);if(pts.length<2)continue;const cx=pts.reduce((a,p)=>a+p.x,0)/pts.length,cy=pts.reduce((a,p)=>a+p.y,0)/pts.length;pts.forEach(q=>{wires+='<path class="wire" d="M'+q.x+' '+q.y+' L'+cx+' '+cy+'"/>'});if(pts.length>2)wires+='<circle class="junction" cx="'+cx+'" cy="'+cy+'" r="4"/>';}
-let body=wires;
-for(const p of parts){body+='<g class="part" data-part="'+p.id+'" transform="translate('+p.x+' '+p.y+')"><rect class="partbox" x="-58" y="-34" width="116" height="68" rx="8"/>'+drawSymbol(p)+'<text class="ref" x="0" y="-23" text-anchor="middle">'+p.id+'</text><text class="value" x="0" y="48" text-anchor="middle">'+esc(p.value)+'</text>' + p.pins.map((pin,i)=>{const q=pinXY(p,i),dx=q.x-p.x,dy=q.y-p.y;return '<text class="pinlabel" x="'+(dx+(dx<0?-4:dx>0?4:0))+'" y="'+(dy+(dy<0?-4:dy>0?11: -5))+'" text-anchor="'+(dx<0?"end":dx>0?"start":"middle")+'">'+esc(pin[0]+" "+pin[1])+'</text>'}).join("");
-p.pins.forEach((pin,i)=>{const q=pinXY(p,i),net=netFor(pinId(p,i));body+='<circle class="pin'+(selected===pinId(p,i)?" selected":"")+'" data-pin="'+pinId(p,i)+'" cx="'+(q.x-p.x)+'" cy="'+(q.y-p.y)+'" r="6"/>';});
-body+='</g>';}
-svg.innerHTML=body;
-updateTasks();
-}
-function updateTasks(){
-let completed=expected.map(e=>e.pins.every(id=>{const n=netFor(id);return n&&e.pins.every(x=>netFor(x)===n)}));
-document.getElementById("tasks").innerHTML=expected.map((e,i)=>'<div class="task '+(completed[i]?"done":"")+'"><span class="dot">'+(completed[i]?"✓":i+1)+'</span><div><b>'+e.label+'</b><small>'+e.pins.join(" · ")+'</small></div></div>').join("");
-const count=completed.filter(Boolean).length;document.getElementById("bar").style.width=(count/expected.length*100)+"%";
-document.getElementById("stateTitle").textContent=count===5?"输入保护级连接完成":"已完成 "+count+" / 5 个网络";
-document.getElementById("stateText").textContent=count===5?"太棒了！五组关键网络均已连通。可以运行检查，查看拓扑是否符合本关目标。":selected?"已选中 "+selected+"，请选择另一个引脚；也可以从已连接网络的引脚继续建立分支。":"点击一个器件引脚，再点击另一个引脚建立连接。";
-}
-function onPin(id){if(!selected){selected=id;render();toast("已选择 "+id+"，请选择目标引脚");return}if(selected===id){selected=null;render();return}if(!mergePins(selected,id)){selected=null;render();beep("bad");toast("这两个引脚已经属于同一网络","bad");return}const old=selected;selected=null;render();beep("good");toast(old+" 与 "+id+" 已连接","good")}
-svg.addEventListener("click",e=>{const pin=e.target.closest("[data-pin]");if(pin){onPin(pin.dataset.pin);return}});
-svg.addEventListener("pointerdown",e=>{const g=e.target.closest("[data-part]");if(!g||e.target.hasAttribute("data-pin"))return;const p=parts.find(x=>x.id===g.dataset.part);if(!p)return;const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const ctm=svg.getScreenCTM();if(!ctm)return;const q=pt.matrixTransform(ctm.inverse());drag={p,x:q.x,y:q.y,ox:p.x,oy:p.y,moved:false};});
-svg.addEventListener("pointermove",e=>{if(!drag)return;const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const ctm=svg.getScreenCTM();if(!ctm)return;const q=pt.matrixTransform(ctm.inverse());if(!drag.moved&&Math.abs(q.x-drag.x)+Math.abs(q.y-drag.y)>3){snapshot();drag.moved=true}if(drag.moved){drag.p.x=Math.max(60,Math.min(300,drag.ox+q.x-drag.x));drag.p.y=Math.max(40,Math.min(680,drag.oy+q.y-drag.y));render()}});
-svg.addEventListener("pointerup",()=>{drag=null});
-document.getElementById("undo").onclick=()=>{const s=history.pop();if(!s){toast("没有可撤销的操作");return}const v=JSON.parse(s);nets=v.nets;v.parts.forEach(a=>{const p=parts.find(x=>x.id===a.id);if(p){p.x=a.x;p.y=a.y}});selected=null;render();toast("已撤销")};
-document.getElementById("clear").onclick=()=>{if(!nets.length){toast("当前没有连线");return}snapshot();nets=[];selected=null;render();toast("连线已清除")};
-document.getElementById("reset").onclick=()=>{if(!confirm("重置本关并清除当前连线？"))return;nets=[];selected=null;history=[];render();toast("已重置本关")};
-document.getElementById("save").onclick=()=>{localStorage.setItem("uavx-academy-m1-real",JSON.stringify({nets,parts:parts.map(p=>({id:p.id,x:p.x,y:p.y}))}));toast("本机进度已保存","good");beep("good")};
-document.getElementById("sound").onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?"🔊 音效":"🔇 静音";if(soundOn)beep("good")};
-document.getElementById("hint").onclick=()=>{const e=expected.find(x=>!x.pins.every(id=>{const n=netFor(id);return n&&x.pins.every(y=>netFor(y)===n)}));if(!e){toast("全部目标网络已经完成","good");return}toast("提示："+e.label+"：连接 "+e.pins.join("、"))};
-document.getElementById("check").onclick=()=>{const completed=expected.filter(e=>e.pins.every(id=>{const n=netFor(id);return n&&e.pins.every(x=>netFor(x)===n)})).length;if(completed===5){done=true;beep("good");toast("M1-01 完成！输入保护级已按目标网络连接。","good")}else{beep("bad");toast("还有 "+(5-completed)+" 组网络未完成，请查看任务清单。","bad")}};
-try{const s=JSON.parse(localStorage.getItem("uavx-academy-m1-real")||"null");if(s){nets=s.nets||[];(s.parts||[]).forEach(a=>{const p=parts.find(x=>x.id===a.id);if(p){p.x=a.x;p.y=a.y}})}}catch(e){}
+const categories=["全部","电源","飞控","传感器","通信","动力","视频"];
+let connected=[],selected=null,filter="全部",history=[],sound=true;
+const $=id=>document.getElementById(id),get=id=>modules.find(m=>m.id===id);
+function beep(ok=true){if(!sound)return;try{let C=window.AudioContext||window.webkitAudioContext,c=beep.c||(beep.c=new C()),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?760:180;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.045,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.16);o.start();o.stop(c.currentTime+.17)}catch(e){}}
+function toast(t,k=""){ $("toast").textContent=t;$("toast").className="toast show "+k;clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").className="toast",2300)}
+function save(){localStorage.setItem("uavx-academy-v2",JSON.stringify({connected,seen:true}))}
+function complete(){return edges.every(e=>connected.some(c=>c[0]===e[0]&&c[1]===e[1]))}
+function drawOverview(){$("overviewNodes").innerHTML=modules.map(m=>'<div class="node '+(connected.some(e=>e.includes(m.id))?"ready":"")+'"><span class="num">'+m.id+'</span><b>'+m.name+'</b><small>'+m.cat+' · '+m.desc+'</small></div>').join("")}
+function drawFilters(){$("filters").innerHTML=categories.map(c=>'<button class="'+(filter===c?"active":"")+'" data-filter="'+c+'">'+c+'</button>').join("")}
+function drawTray(){$("moduleTray").innerHTML=modules.filter(m=>filter==="全部"||m.cat===filter).map(m=>'<button class="module '+(selected===m.id?"selected":"")+' '+(connected.some(e=>e.includes(m.id))?"connected":"")+'" data-module="'+m.id+'"><span class="id">'+m.id+'</span><b>'+m.name+'</b><small>'+m.cat+' · '+m.desc+'</small><span class="ports">输入：'+m.in.join(" / ")+'<br>输出：'+m.out.join(" / ")+'</span></button>').join("")}
+function drawLinks(){$("links").innerHTML=connected.length?connected.map(e=>'<div class="link"><span>'+get(e[0]).name+' → '+get(e[1]).name+'<br><small>'+e[2]+'</small></span><em>✓ 已连接</em></div>').join(""):'<div class="intro">还没有建立连接。点击一个模块，再点击目标模块。</div>';$("edgeCount").textContent=connected.length+" / "+edges.length}
+function drawTasks(){let tasks=[["浏览系统总览",true],["建立18个模块的系统连接",complete()],["完成电源链组合",["PWR-01","PWR-02","PWR-03"].every(id=>connected.some(e=>e.includes(id)))],["解锁手机遥控器",complete()]];$("tasks").innerHTML=tasks.map((t,i)=>'<div class="task '+(t[1]?"done":"")+'"><span class="dot">'+(t[1]?"✓":i+1)+'</span><div><b>'+t[0]+'</b><small>'+(t[1]?"已完成":"待完成")+'</small></div></div>').join("");$("progress").style.width=(connected.length/edges.length*100)+"%";$("stateTitle").textContent=complete()?"系统组装完成":connected.length+" / "+edges.length+" 条连接";$("stateText").textContent=complete()?"太棒了！系统已组装，可以进入手机遥控。":"选择模块并按系统接口建立连接。错误连接会说明原因。";$("remoteLock").textContent=complete()?"系统已完成组装，遥控器已解锁。":"完成全部 "+edges.length+" 条正确连接后解锁手机遥控器。";$("remoteBody").classList.toggle("hidden",!complete())}
+function render(){drawOverview();drawFilters();drawTray();drawLinks();drawTasks();updateMixer()}
+function choose(id){if(!selected){selected=id;toast("已选择 "+id+"，再选择它的下游模块");drawTray();return}if(selected===id){selected=null;drawTray();return}let a=selected,b=id;selected=null;let edge=edges.find(e=>e[0]===a&&e[1]===b);if(!edge){let reverse=edges.find(e=>e[0]===b&&e[1]===a);beep(false);toast(reverse?"连接方向反了：请从上游模块连接到下游模块。":"接口不兼容或不属于本关连接路径，请查看模块输入/输出。","bad");drawTray();return}if(connected.some(e=>e[0]===a&&e[1]===b)){toast("这条连接已经建立");drawTray();return}history.push([...connected]);connected.push(edge);beep(true);toast("连接成功："+edge[2],"good");save();render();if(complete()){beep(true);toast("18个模块全部组合成功！手机遥控已解锁。","good")}}
+function mixer(){let t=+$("throttle").value/100,r=+$("roll").value/100,p=+$("pitch").value/100,y=+$("yaw").value/100; // Educational X-frame mixer; normalized and clipped.
+let vals=[t-p+r-y,t+p-r-y,t+p+r+y,t-p-r+y].map(v=>Math.max(0,Math.min(1,v/2+0.5)));return vals}
+function updateMixer(){if(!$("motors"))return;let vals=mixer();$("motors").innerHTML=vals.map((v,i)=>'<div class="motor"><b>电机 M'+(i+1)+'</b><div class="bar"><i style="width:'+(v*100)+'%"></i></div><small>'+Math.round(v*100)+'% · '+(["前右","后右","后左","前左"][i])+'</small></div>').join("");$("thOut").textContent=$("throttle").value+"%";$("rollOut").textContent=$("roll").value;$("pitchOut").textContent=$("pitch").value;$("yawOut").textContent=$("yaw").value}
+document.addEventListener("click",e=>{let b=e.target.closest("[data-tab]");if(b){document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["overview","connect","remote"].forEach(v=>$(v).classList.toggle("hidden",v!==b.dataset.tab));return}b=e.target.closest("[data-filter]");if(b){filter=b.dataset.filter;drawFilters();drawTray();return}b=e.target.closest("[data-module]");if(b)choose(b.dataset.module)});
+document.querySelectorAll("input[type=range]").forEach(x=>x.addEventListener("input",updateMixer));
+$("hint").onclick=()=>{let e=edges.find(x=>!connected.some(c=>c[0]===x[0]&&c[1]===x[1]));if(e){$("connect").classList.remove("hidden");$("overview").classList.add("hidden");$("remote").classList.add("hidden");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab==="connect"));filter="全部";render();toast("提示：连接 "+get(e[0]).id+" → "+get(e[1]).id+"（"+e[2]+"）")}else toast("全部连接已完成！","good")};
+$("reset").onclick=()=>{if(!confirm("确定重置 M1 游戏进度？"))return;connected=[];selected=null;history=[];save();render();toast("进度已重置")};
+$("sound").onclick=()=>{sound=!sound;$("sound").textContent=sound?"🔊":"🔇";if(sound)beep(true)};
+try{let s=JSON.parse(localStorage.getItem("uavx-academy-v2")||"null");if(s&&Array.isArray(s.connected))connected=s.connected.filter(c=>edges.some(e=>e[0]===c[0]&&e[1]===c[1]))}catch(e){}
 render();
 </script></body></html>
